@@ -1,10 +1,10 @@
 {
- "code": 502,
- "v": "26.67",
+ "code": 503,
+ "v": "26.68",
  "html": "https://raw.githubusercontent.com/ms1fi/appteacher/main/app.html",
- "len": 5563176,
+ "len": 5566949,
  "shell": 501,
- "apk": "https://github.com/ms1fi/appteacher/raw/main/digital-teacher-v26.67.apk",
- "notes": "• كل طالب يحمل شعبته في سجل الأساس، وسجل وسطي مستقل لكل شعبة.\n• معاينة التصميم أسلس بلا رمش.\n• أزرار − / + لضبط عرض الأعمدة بدقة في كل السجلات.",
+ "apk": "https://github.com/ms1fi/appteacher/raw/main/digital-teacher-v26.68.apk",
+ "notes": "• إصلاح التحديث التلقائي: لا تظهر بيانات ناقصة بعده.\n• من الآن يكفي رفع ملف app.html وحده للتحديثات.\n• اختيار أكثر من شعبة في صفحة واحدة عند إنشاء سجل أساس أو وسطي.",
  "reinstall": false
 }
