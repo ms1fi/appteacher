@@ -1,7 +1,10 @@
 {
- "code": 500,
- "v": "26.65",
- "apk": "https://github.com/ms1fi/appteacher/raw/main/digital-teacher-v26.65.apk",
- "notes": "منزلقات الأحجام بدرجة واحدة في كل السجلات، وعرض مستقل لكل حقل إضافي (الملاحظات…) مع تناسق باقي الحقول تلقائياً",
+ "code": 501,
+ "v": "26.66",
+ "html": "https://raw.githubusercontent.com/ms1fi/appteacher/main/app.html",
+ "len": 5561484,
+ "shell": 501,
+ "apk": "https://github.com/ms1fi/appteacher/raw/main/digital-teacher-v26.66.apk",
+ "notes": "• تحديث تلقائي: من الآن تصلك التحديثات وحدها بلا تثبيت.\n• واجهة رئيسية مرتّبة وألوان أوضح للنهاري والداكن بخطوط غامقة.\n• التحكم بعرض كل عمود في كل السجلات.",
  "reinstall": false
 }
