@@ -1,10 +1,10 @@
 {
- "code": 501,
- "v": "26.66",
+ "code": 502,
+ "v": "26.67",
  "html": "https://raw.githubusercontent.com/ms1fi/appteacher/main/app.html",
- "len": 5561484,
+ "len": 5563176,
  "shell": 501,
- "apk": "https://github.com/ms1fi/appteacher/raw/main/digital-teacher-v26.66.apk",
- "notes": "• تحديث تلقائي: من الآن تصلك التحديثات وحدها بلا تثبيت.\n• واجهة رئيسية مرتّبة وألوان أوضح للنهاري والداكن بخطوط غامقة.\n• التحكم بعرض كل عمود في كل السجلات.",
+ "apk": "https://github.com/ms1fi/appteacher/raw/main/digital-teacher-v26.67.apk",
+ "notes": "• كل طالب يحمل شعبته في سجل الأساس، وسجل وسطي مستقل لكل شعبة.\n• معاينة التصميم أسلس بلا رمش.\n• أزرار − / + لضبط عرض الأعمدة بدقة في كل السجلات.",
  "reinstall": false
 }
