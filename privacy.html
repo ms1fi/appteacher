@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سياسة الخصوصية — الأستاذ الرقمي</title>
+<meta name="description" content="سياسة الخصوصية لتطبيق الأستاذ الرقمي: بياناتك تبقى على جهازك، والمزامنة اختيارية.">
+<link rel="canonical" href="https://ms1fi.github.io/appteacher/privacy.html">
+<style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f6f1e4;color:#1f2a24;margin:0;line-height:1.9}main{max-width:760px;margin:auto;padding:22px 18px 50px}h1{color:#0b6b4b}h2{color:#0b6b4b;margin-top:28px;font-size:19px}li{margin:4px 0}a{color:#0b6b4b}.n{background:#fff;border:1px solid #e2d9bf;border-radius:14px;padding:10px 14px}</style></head><body><main>
+<p><a href="./">← الصفحة الرئيسية</a></p>
+<h1>سياسة الخصوصية</h1>
+<p>آخر تحديث: كانون الأول 2026 · تطبيق «الأستاذ الرقمي» (اسم الحزمة: iq.digitalteacher.app).</p>
+<div class="n">باختصار: بيانات المدرس (الطلبة، الدرجات، الجداول، الأسئلة) تُحفظ على جهازه فقط. لا يوجد حساب إلزامي، ولا إعلانات، ولا بيع للبيانات.</div>
+<h2>1. البيانات التي يحفظها التطبيق</h2>
+<p>كل ما تُدخله (أسماء الطلبة والدرجات والغيابات والجداول وأوراق الأسئلة والإعدادات) يُخزَّن داخل التطبيق على جهازك. لا يرسل المطوّر هذه البيانات إلى خوادمه، ولا يستطيع الاطلاع عليها.</p>
+<h2>2. المزامنة بحساب Google (اختيارية)</h2>
+<p>إن اخترت ربط حساب Google، يحفظ التطبيق نسخة احتياطية من بياناتك في مساحة التطبيق الخاصة داخل Google Drive الخاصة بحسابك (appDataFolder)، ولا يصل إليها غيرك. يمكنك فصل الحساب في أي وقت. يستخدم التطبيق خدمة Firebase Firestore لنقل رمز تسجيل الدخول مشفّراً إلى الجهاز أثناء الربط فقط، ولا تُخزَّن بياناتك فيها.</p>
+<h2>3. المساعد الذكي (اختياري)</h2>
+<p>عند استعمال ميزات الذكاء الاصطناعي (مثل توليد الأسئلة) يُرسَل نص طلبك فقط عبر وسيط (Cloudflare Workers) إلى خدمة Google Gemini للمعالجة. لا ترسل أسماء الطلبة أو بياناتهم الشخصية ضمن هذه الطلبات إلا إذا أدرجتها بنفسك في النص. إن لم تستعمل هذه الميزة فلا يُرسل شيء.</p>
+<h2>4. مكتبات وخطوط من الإنترنت</h2>
+<p>يحمّل التطبيق بعض الخطوط والمكتبات (لتصدير Word/Excel/PDF والتعرف على النص) من خدمات عامة مثل Google Fonts وjsDelivr وcdnjs وunpkg. تصلها طلبات تحميل عادية قد تتضمن عنوان الشبكة (IP) كأي موقع، دون بياناتك.</p>
+<h2>5. الأذونات المطلوبة ولماذا</h2>
+<ul><li><b>الإنترنت:</b> للمزامنة الاختيارية والمساعد الذكي والتحديثات وتحميل الخطوط.</li><li><b>الإشعارات والتنبيهات الدقيقة:</b> لتذكيرك بحصصك واختباراتك في وقتها.</li><li><b>التشغيل عند الإقلاع:</b> لإعادة جدولة التنبيهات بعد إعادة تشغيل الهاتف.</li><li><b>الميكروفون:</b> للإملاء الصوتي فقط عند ضغطك زر المايك، ولا يُسجَّل شيء في الخلفية.</li><li><b>الاهتزاز:</b> لتنبيهات المؤقت.</li></ul>
+<h2>6. أداة «همزة وصل» بين المدرسة والبيت</h2>
+<ul><li><b>التشفير:</b> الدرجات والغياب والرسائل تُشفَّر على جهاز المدرسة قبل الإرسال، ولا يفكّها إلا من يملك كود الطالب المطبوع على بطاقته.</li><li><b>خادم المدرسة:</b> تنشئه الإدارة بضغطة داخل حساب Gmail المدرسة. يطلب التطبيق لذلك مرة واحدة صلاحيتي إنشاء مشروع Apps Script ونشره (script.projects وscript.deployments). بعدها يعمل الخادم في حساب المدرسة، ويرى ملفاته هو فقط في Drive المدرسة (drive.file)، ويرسل التنبيهات الفارغة (script.external_request)، ويشغّل مؤقتاً كل ساعة لساعات الهدوء والحذف (script.scriptapp)، ولا يصل إليه المطوّر.</li><li><b>المدارس التي لم تنشئ خادمها بعد</b> تستعمل خادماً مشتركاً يديره المطوّر، يحفظ النصوص المشفّرة نفسها دون أن يقدر على قراءتها.</li><li><b>ما يُحفظ على الخادم:</b> نصوص مشفّرة، وعناوين إشعار مجهولة لهواتف أولياء الأمور، وأوقات فتح الصفحة، وسجل عمليات للإدارة. لا أسماء أولياء أمور ولا أرقام هواتف.</li><li><b>الإشعارات:</b> في المدارس التي لها خادمها الخاص الإشعار تنبيه فارغ بلا محتوى، والهاتف يجلب الجديد ويفكّه بنفسه. وفي المدارس التي لم تنتقل بعد يحمل عنواناً قصيراً فقط مثل «درجات جديدة».</li><li><b>رسائل أولياء الأمور</b> تُحذف من الخادم بعد أن تستلمها المدرسة، أو بعد المدة التي تختارها المدرسة.</li><li><b>دليل المدارس</b> يحفظ رقم المدرسة وعنوان خادمها فقط.</li><li><b>الحذف:</b> زر «حذف كل البيانات من الخادم» في إعدادات المدرسة يمسح كل شيء نهائياً، وزر «إزالة هذا الطالب من الهاتف» عند ولي الأمر يمسح الكود ويوقف الإشعارات. ويمكن سحب صلاحية التطبيق في أي وقت من صفحة أمان حساب Google.</li></ul>
+<h2>7. الأطفال والإعلانات</h2>
+<p>التطبيق أداة للمدرسين وليس موجّهاً للأطفال. لا يحتوي إعلانات ولا أدوات تتبع إعلانية.</p>
+<h2>8. حذف بياناتك</h2>
+<p>يمكنك حذف كل البيانات بحذف التطبيق أو مسح بياناته من إعدادات الهاتف. ولحذف النسخة الاحتياطية من Drive افصل الحساب من إعدادات التطبيق أو احذف بيانات التطبيق من إعدادات حساب Google.</p>
+<h2>9. التواصل</h2>
+<p>لأي استفسار: تيليجرام <a href="https://t.me/sa1fi">@sa1fi</a>.</p>
+<h2 lang="en" dir="ltr">Google user data (English summary)</h2>
+<div lang="en" dir="ltr"><p>Digital Teacher requests these Google scopes: <b>drive.appdata</b>, to save and restore the teacher's own backup; <b>script.projects</b> and <b>script.deployments</b>, used once at the school's request to create and deploy a small Apps Script web app inside the school's own Google account. That school server uses <b>drive.file</b>, so it only sees files it created, <b>script.external_request</b> to send empty notification pings, and <b>script.scriptapp</b> for an hourly timer (quiet hours and deletion). The developer has no access to it.</p>
+<p>Student data is encrypted on the school's device and can only be read with the code printed on the student's card. Parents' messages are deleted after the school receives them. Everything can be erased with one button in school settings, and access can be revoked from the Google Account security page.</p>
+<p>The use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is not used for advertising, not sold, not transferred to third parties, and not read by humans.</p></div>
+</main></body></html>

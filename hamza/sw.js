@@ -1,0 +1,68 @@
+/* همزة وصل — عامل الخدمة: إشعارات + عمل بلا إنترنت */
+const C="hw-v2";
+self.addEventListener("install",e=>{self.skipWaiting();if(/\/p\/\d{7}\/$/.test(self.registration.scope))return;e.waitUntil(caches.open(C).then(c=>c.addAll(["./","icon-192.png"])).catch(()=>{}))});
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||!u.pathname.includes("/hamza/"))return;
+ e.respondWith(fetch(e.request).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match("./"))))});
+var HWC=(function(){
+const te=new TextEncoder(),td=new TextDecoder(),cs=crypto.subtle;
+const b64=u=>{u=new Uint8Array(u);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=async t=>Array.from(new Uint8Array(await cs.digest("SHA-256",te.encode(t))),b=>b.toString(16).padStart(2,"0")).join("");
+const norm=c=>String(c||"").replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\D/g,"");
+const ok=c=>/^[1-9]\d{11}$/.test(c);
+const KC={};
+async function skey(c){if(KC[c])return KC[c];const b=await cs.importKey("raw",te.encode(c),"PBKDF2",false,["deriveKey"]);return KC[c]=await cs.deriveKey({name:"PBKDF2",salt:te.encode("hamza-wasl-1"),iterations:100000,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+const rkey=r=>cs.importKey("raw",typeof r==="string"?ub(r):r,"AES-GCM",false,["encrypt","decrypt"]);
+async function enc(k,o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await cs.encrypt({name:"AES-GCM",iv},k,te.encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return b64(u)}
+async function dec(k,s){const u=ub(s);return JSON.parse(td.decode(await cs.decrypt({name:"AES-GCM",iv:u.subarray(0,12)},k,u.subarray(12))))}
+const h=async c=>(await hex("hw1:"+c)).slice(0,24);
+const ctopic=async(s,cl,se)=>"c_"+s+"_"+(await hex("hw1c:"+s+"|"+cl+"|"+se)).slice(0,12);
+const roskey=async k=>rkey(new Uint8Array(await cs.digest("SHA-256",te.encode("hw1r:"+k))));
+const post=(u,o)=>fetch(u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json());
+return{b64,ub,hex,norm,ok,skey,rkey,enc,dec,h,ctopic,roskey,post}})();
+
+/* مخزن صغير على الهاتف يتشاركه عامل الإشعارات والصفحة */
+var IDB=(function(){let D=null;
+const op=()=>D?Promise.resolve(D):new Promise((y,n)=>{const r=indexedDB.open("hw",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>y(D=r.result);r.onerror=()=>n(r.error)});
+const tx=(m,f)=>op().then(db=>new Promise((y,n)=>{const t=db.transaction("kv",m),q=f(t.objectStore("kv"));t.oncomplete=()=>y(q&&q.result);t.onerror=()=>n(t.error)}));
+return{get:k=>tx("readonly",s=>s.get(k)),put:(k,v)=>tx("readwrite",s=>s.put(v,k)),del:k=>tx("readwrite",s=>s.delete(k))}})();
+
+/* همزة وصل — قراءة بيانات الطالب المشفرة (مشتركة بين الصفحة وعامل الإشعارات) */
+var HWR=(function(){
+async function read(r,c){
+ const key=await HWC.skey(c),P=[];for(const s in r.p){try{P.push(await HWC.dec(key,r.p[s]))}catch(e){}}
+ if(!P.length)return null;
+ const m=(P.find(p=>p.m&&p.m.rk)||P[0]).m||{},g={},ab=[],ev=[],nt=[];let res=null,sch=null,fe=null;
+ P.forEach(p=>{if(p.g)Object.keys(p.g).forEach(sb=>{const o=g[sb]=g[sb]||{v:{},lo:p.lo||[],by:p.by||""};Object.assign(o.v,p.g[sb])});(p.ab||[]).forEach(a=>ab.push({d:a[0],sub:a[1]||p.sub||""}));(p.ev||[]).forEach(e=>ev.push(e));if(p.r)res=p.r;if(p.fe&&+p.fe.t>0&&Array.isArray(p.fe.l))fe=p.fe});
+ if(m.rk){const k=await HWC.rkey(m.rk);for(const s in r.n||{}){try{const o=await HWC.dec(k,r.n[s]);if(o.sch)sch=o.sch;(o.l||[]).forEach(n=>{if(n.au==="all"||n.au===m.cl+"|"+m.se)nt.push(Object.assign({by:o.by},n))})}catch(e){}}}
+ ab.sort((a,b)=>b.d.localeCompare(a.d));ev.sort((a,b)=>b.id.localeCompare(a.id));nt.sort((a,b)=>b.id.localeCompare(a.id));
+ return{m,g,ab,ev,nt,r:res,sch,fe,ts:Date.now()}}
+/* بصمة كل عنصر ونوعه، لمعرفة الجديد بين مرتين */
+function keys(d){const K={};if(!d)return K;
+ d.ev.forEach(e=>{K["e"+e.id]=e.t});d.nt.forEach(n=>{K["n"+n.id]="x"});d.ab.forEach(a=>{K["a"+a.d+a.sub]="a"});
+ Object.keys(d.g).forEach(sb=>{const v=d.g[sb].v;Object.keys(v).forEach(k=>{K["g"+sb+"|"+k+"|"+v[k]]="g"})});
+ if(d.r)K["r"+d.r.v]="r";return K}
+const ORD="sarexqtnwfpg",TT={s:"استدعاء ولي أمر",a:"تسجيل غياب",r:"النتيجة النهائية",e:"تبليغ امتحان",x:"إعلان من المدرسة",q:"رسالة من المدرسة",t:"شكر وتقدير",n:"ملاحظة من المدرسة",w:"الملخص الأسبوعي",f:"تذكير بقسط",p:"إذن استلام",g:"درجات جديدة"};
+/* عنوان الإشعار من الفرق: أهم نوع جديد أولاً */
+function title(prev,now,name){const nw=Object.keys(now).filter(k=>!(k in prev));if(!nw.length)return null;
+ const ks=nw.map(k=>now[k]).sort((a,b)=>(ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99),t=TT[ks[0]]||"وصل جديد من المدرسة",fn=String(name||"").trim().split(/\s+/)[0]||"";
+ return[t+(fn?" — "+fn:""),nw.length>1?"وصلت "+String(nw.length).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])+" تحديثات جديدة. افتح همزة وصل.":"افتح همزة وصل للاطلاع."]}
+return{read,keys,title,TT}})();
+if(typeof module!=="undefined")module.exports=HWR;
+
+/* الطرقة الفارغة: يجلب عامل الإشعارات الجديد بنفسه ويفكّه على الهاتف، ثم يكتب العنوان */
+const SCH=()=>{const m=/\/p\/(\d{7})\/$/.exec(self.registration.scope);return m?m[1]:""};
+async function knock(){const s=SCH(),S=s&&await IDB.get("s"+s);if(!S)return null;let best=null,n=0;
+ for(const c of S.codes){try{const r=await HWC.post(S.u,{a:"get",s,h:await HWC.h(c)});if(!r||!r.ok)continue;
+  const d=await HWR.read(r,c);if(!d)continue;const K=HWR.keys(d),P=(await IDB.get("v"+c))||null;await IDB.put("v"+c,K);
+  if(!P)continue;const t=HWR.title(P,K,d.m.n);if(t){n++;if(!best)best=Object.assign(t,{c})}}catch(e){}}
+ return best}
+self.addEventListener("push",e=>{if(!SCH())return;
+ e.waitUntil(knock().catch(()=>null).then(t=>self.registration.showNotification(t?t[0]:"وصل جديد من المدرسة",{body:t?t[1]:"افتح همزة وصل للاطلاع.",icon:new URL("icon-192.png",self.location).href,badge:new URL("icon-192.png",self.location).href,dir:"rtl",lang:"ar",tag:"hw"+SCH(),data:{c:t&&t.c||""}})))});
+self.addEventListener("notificationclick",e=>{if(!SCH())return;e.notification.close();const u=new URL("../../",self.registration.scope).href+(e.notification.data&&e.notification.data.c?"#k="+e.notification.data.c:"");
+ e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(L=>{const w=L.find(x=>x.url.indexOf(new URL("../../",self.registration.scope).href)===0);return w?w.focus():clients.openWindow(u)}))});
+
+if(!/\/p\/\d{7}\/$/.test(self.registration.scope)){importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js");
+firebase.initializeApp({"apiKey": "AIzaSyBE8VFj-TMmNbY-vRftqH51QAOZPaEOoBM", "authDomain": "digital-teacher-c7db9.firebaseapp.com", "projectId": "digital-teacher-c7db9", "storageBucket": "digital-teacher-c7db9.firebasestorage.app", "messagingSenderId": "766882495987", "appId": "1:766882495987:web:28b8cab69bfa557d5d6686"});
+firebase.messaging();}
