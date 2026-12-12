@@ -170,8 +170,13 @@ async function where(c){let k=ST.kids.find(x=>x.c===c)||{c};if(k.u&&k.s)return k
  return k}
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;draw()});addEventListener("appinstalled",()=>{inst=null;ST.okd=1;save();draw()});
 function toast(t){const el=$("#tt");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),3200)}
-async function fetchKid(c){const k=await where(c);
- const r=await HWC.post(k.u,{a:"get",s:k.s,h:await HWC.h(c)});if(!r||!r.ok){if(!k.L&&r&&r.e==="bad"){delete k.u;delete k.d}throw 0}
+/* إذا لم يرد خادم المدرسة: يُسأل دليل المدارس، فإن أنشأت المدرسة خادماً جديداً تنتقل الصفحة إليه وحدها */
+const RDT={};async function redir(k){if(!own(k)||Date.now()-(RDT[k.s]||0)<3e5)return 0;RDT[k.s]=Date.now();
+ const r=await HWC.post(CFG.url,{a:"dir",s:k.s}).catch(()=>null);if(!r||!r.ok||!DEP.test(r.d||"")||r.d===k.d)return 0;
+ for(const x of ST.kids)if(x.s===k.s){x.d=r.d;x.u=XU(r.d)}Object.assign(k,{d:r.d,u:XU(r.d)});save();Promise.resolve(SY).catch(()=>{}).finally(()=>syncTopics());return 1}
+async function fetchKid(c){const k=await where(c),h=await HWC.h(c),get=()=>HWC.post(k.u,{a:"get",s:k.s,h}).catch(()=>null);
+ let r=await get();if((!r||!r.ok)&&!(r&&r.e==="bad")&&await redir(k))r=await get();
+ if(!r||!r.ok){if(!k.L&&r&&r.e==="bad"){delete k.u;delete k.d}throw 0}
  ST.pend=ST.pend||{};ST.pend[c]={};ST.rcv=ST.rcv||{};ST.pin=ST.pin||{};ST.pin[c]=(r.i||{}).pin?1:0;for(const f in r.i||{})if(/^[rxpq]$/.test(f)&&Array.isArray(r.i[f]))ST.pend[c][f]=r.i[f][1];ST.rcv[c]=Math.max(0,...Object.values((r.i||{})._k||{}).map(Number).filter(x=>x>0));
  const d=await HWR.read(r,c);if(!d&&k.L){delete k.u;delete k.L}return d}
 /* تواصل مع المدرسة (لمدارس الخادم الخاص): كل ما يرسله ولي الأمر مشفّر بكود الطالب، ولا يقرؤه إلا المدرسة */
@@ -305,10 +310,10 @@ async function syncSchools(){const by={};ST.ws=ST.ws||{};for(const k of ST.kids)
   let sub=await reg.pushManager.getSubscription();const key=u8(w.vk);
   if(sub&&sub.options&&sub.options.applicationServerKey&&new Uint8Array(sub.options.applicationServerKey).join()!==key.join()){await sub.unsubscribe();sub=null}
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
-  const ep=sub.endpoint,o=ST.ws[s]||{},have=o.ep===ep?(o.t||[]):[],need=T.filter(x=>!have.includes(x)),gone=have.filter(x=>!T.includes(x));
+  const ep=sub.endpoint,o=ST.ws[s]||{},have=o.ep===ep&&o.u===u?(o.t||[]):[],need=T.filter(x=>!have.includes(x)),gone=have.filter(x=>!T.includes(x));
   if(need.length){const r=await HWC.post(u,{a:"sub",s,ep,t:need},25000);if(!r||!r.ok)throw 0}
   if(gone.length)HWC.post(u,{a:"sub",s,ep,t:gone,del:1}).catch(()=>{});
-  if(o.ep&&o.ep!==ep)HWC.post(u,{a:"sub",s,ep:o.ep,t:o.t||[],del:1}).catch(()=>{});
+  if(o.ep&&o.ep!==ep&&o.u===u)HWC.post(u,{a:"sub",s,ep:o.ep,t:o.t||[],del:1}).catch(()=>{});
   ST.ws[s]={ep,t:T,u};save();
   await IDB.put("s"+s,{u,s,codes:L.map(k=>k.c)});for(const k of L){const d=ST.cache[k.c];if(d&&!(await IDB.get("v"+k.c)))await IDB.put("v"+k.c,HWR.keys(d))}}
  for(const s in ST.ws)if(!by[s]){const o=ST.ws[s];try{await HWC.post(o.u,{a:"sub",s,ep:o.ep,t:o.t,del:1});const reg=await navigator.serviceWorker.getRegistration("./p/"+s+"/");if(reg){const sb=await reg.pushManager.getSubscription();if(sb)await sb.unsubscribe();await reg.unregister()}await IDB.del("s"+s)}catch(e){continue}delete ST.ws[s];save()}}
