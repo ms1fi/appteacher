@@ -1,5 +1,5 @@
 /* همزة وصل — عامل الخدمة: إشعارات + عمل بلا إنترنت */
-const C="hw-v4";
+const C="hw-v5";
 self.addEventListener("install",e=>{self.skipWaiting();if(/\/p\/\d{7}\/$/.test(self.registration.scope))return;e.waitUntil(caches.open(C).then(c=>c.addAll(["./","icon-192.png","fonts/cairo.woff2"])).catch(()=>{}))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||!u.pathname.includes("/hamza/"))return;
@@ -59,7 +59,7 @@ async function knock(){const s=SCH(),S=s&&await IDB.get("s"+s);if(!S)return null
   if(!P)continue;const t=HWR.title(P,K,d.m.n);if(t){n++;if(!best)best=Object.assign(t,{c})}}catch(e){}}
  return best}
 self.addEventListener("push",e=>{if(!SCH())return;
- e.waitUntil(knock().catch(()=>null).then(t=>self.registration.showNotification(t?t[0]:new Date().getDay()===4?"الملخص الأسبوعي":"وصل جديد من المدرسة",{body:t?t[1]:new Date().getDay()===4?"ملخص هذا الأسبوع جاهز. افتح همزة وصل.":"افتح همزة وصل للاطلاع.",icon:new URL("icon-192.png",self.location).href,badge:new URL("icon-192.png",self.location).href,dir:"rtl",lang:"ar",tag:"hw"+SCH()+(t&&t.c||"")+Date.now(),renotify:true,data:{c:t&&t.c||"",t:t&&t.y||"",i:t&&t.i||""}})))});
+ e.waitUntil(knock().catch(()=>null).then(t=>clients.matchAll({type:"window",includeUncontrolled:true}).then(L=>{L.forEach(w=>{try{w.postMessage({hw:1,rf:1})}catch(x){}});return t}).catch(()=>t)).then(t=>self.registration.showNotification(t?t[0]:new Date().getDay()===4?"الملخص الأسبوعي":"وصل جديد من المدرسة",{body:t?t[1]:new Date().getDay()===4?"ملخص هذا الأسبوع جاهز. افتح همزة وصل.":"افتح همزة وصل للاطلاع.",icon:new URL("icon-192.png",self.location).href,badge:new URL("icon-192.png",self.location).href,dir:"rtl",lang:"ar",tag:"hw"+SCH()+(t&&t.c||"")+Date.now(),renotify:true,data:{c:t&&t.c||"",t:t&&t.y||"",i:t&&t.i||""}})))});
 self.addEventListener("notificationclick",e=>{if(!SCH())return;e.notification.close();const D=e.notification.data||{},u=new URL("../../",self.registration.scope).href+(D.c?"#k="+D.c+(D.t?"&t="+D.t:"")+(D.i?"&i="+encodeURIComponent(D.i):""):"");
  e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(L=>{const w=L.find(x=>x.url.indexOf(new URL("../../",self.registration.scope).href)===0);if(w&&D.c){w.postMessage({hw:1,c:D.c,t:D.t||"",i:D.i||""});return w.focus()}return w?w.focus():clients.openWindow(u)}))});
 
