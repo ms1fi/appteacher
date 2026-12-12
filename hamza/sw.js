@@ -19,7 +19,8 @@ async function dec(k,s){const u=ub(s);return JSON.parse(td.decode(await cs.decry
 const h=async c=>(await hex("hw1:"+c)).slice(0,24);
 const ctopic=async(s,cl,se)=>"c_"+s+"_"+(await hex("hw1c:"+s+"|"+cl+"|"+se)).slice(0,12);
 const roskey=async k=>rkey(new Uint8Array(await cs.digest("SHA-256",te.encode("hw1r:"+k))));
-const post=(u,o)=>fetch(u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json());
+/* حدّ زمني: لا يبقى أي طلب معلّقاً إلى الأبد إن تأخر الخادم */
+const post=(u,o,ms)=>{const c=ms&&typeof AbortController!=="undefined"?new AbortController():null,t=c?setTimeout(()=>c.abort(),ms):0;return fetch(u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o),signal:c?c.signal:undefined}).then(r=>r.json()).finally(()=>{if(t)clearTimeout(t)})};
 return{b64,ub,hex,norm,ok,skey,rkey,enc,dec,h,ctopic,roskey,post}})();
 
 /* مخزن صغير على الهاتف يتشاركه عامل الإشعارات والصفحة */
