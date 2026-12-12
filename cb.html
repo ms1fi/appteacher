@@ -11,7 +11,7 @@ small{display:block;margin-top:14px;color:#9aa89f;direction:ltr;word-break:break
 <script>
 /* صفحة العودة من Google: تبدّل الرمز برمز الدخول ثم ترسله مشفّراً (AES-GCM) إلى التطبيق عبر Firestore.
    المفتاح لا يُحفظ هنا ولا في الخادم: يأتي في معامل state ويبقى بين التطبيق وهذه الصفحة. */
-var CID="862276133932-nhev6akggv33ri2hakf6aeomudrp2tka.apps.googleusercontent.com",SEC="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",PID="digital-teacher-c7db9",KEY="AIzaSyBE8VFj-TMmNbY-vRftqH51QAOZPaEOoBM";
+var CID="862276133932-nhev6akggv33ri2hakf6aeomudrp2tka.apps.googleusercontent.com",PX="https://script.google.com/macros/s/AKfycbyW08c-Yklk0YkpL_s5Ld8cdvqfA74u66YkshmjBkmyaDIW5p9k_SVqz0g2kFCGC5lRdw/exec",PID="digital-teacher-c7db9",KEY="AIzaSyBE8VFj-TMmNbY-vRftqH51QAOZPaEOoBM";
 var RU=location.origin+location.pathname;
 function u8(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return Uint8Array.from(atob(t),function(c){return c.charCodeAt(0)})}
 function b64(u){var s="";for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
@@ -22,7 +22,7 @@ function back(){return '<p>أغلق هذه الصفحة وافتح تطبيق «
   var q=new URLSearchParams(location.search),code=q.get("code"),st=q.get("state")||"";
   if(q.get("error")){show("⚠️","لم يكتمل الإذن","ألغيتَ الموافقة أو رفضتها من Google. ارجع إلى التطبيق وأعد المحاولة.");return}
   var parts=st.split(".");if(!code||parts.length!==2||!/^[a-z0-9]{24}$/.test(parts[0])){show("⚠️","رابط غير صالح","ابدأ الربط من داخل التطبيق.");return}
-  var r=await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({code:code,client_id:CID,client_secret:SEC,redirect_uri:RU,grant_type:"authorization_code"})});
+  var r=await fetch(PX,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({grant_type:"authorization_code",code:code})});
   var o=await r.json();
   var noscope=!!o.access_token&&!/drive\.appdata/.test(o.scope||"");if(noscope)o.error="noscope";var payload=JSON.stringify(o.access_token&&!noscope?{access_token:o.access_token,refresh_token:o.refresh_token||"",expires_in:o.expires_in||3600}:{error:o.error||"x"});
   var key=await crypto.subtle.importKey("raw",u8(parts[1]),"AES-GCM",false,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(12));
