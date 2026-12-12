@@ -1,6 +1,6 @@
 /* همزة وصل — عامل الخدمة: إشعارات + عمل بلا إنترنت */
-const C="hw-v2";
-self.addEventListener("install",e=>{self.skipWaiting();if(/\/p\/\d{7}\/$/.test(self.registration.scope))return;e.waitUntil(caches.open(C).then(c=>c.addAll(["./","icon-192.png"])).catch(()=>{}))});
+const C="hw-v4";
+self.addEventListener("install",e=>{self.skipWaiting();if(/\/p\/\d{7}\/$/.test(self.registration.scope))return;e.waitUntil(caches.open(C).then(c=>c.addAll(["./","icon-192.png","fonts/cairo.woff2"])).catch(()=>{}))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||!u.pathname.includes("/hamza/"))return;
  e.respondWith(fetch(e.request).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match("./"))))});
@@ -47,7 +47,7 @@ const ORD="sarexqtnwfpg",TT={s:"استدعاء ولي أمر",a:"تسجيل غي
 /* عنوان الإشعار من الفرق: أهم نوع جديد أولاً */
 function title(prev,now,name){const nw=Object.keys(now).filter(k=>!(k in prev));if(!nw.length)return null;
  const ks=nw.map(k=>now[k]).sort((a,b)=>(ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99),t=TT[ks[0]]||"وصل جديد من المدرسة",fn=String(name||"").trim().split(/\s+/)[0]||"";
- return[t+(fn?" — "+fn:""),nw.length>1?"وصلت "+String(nw.length).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])+" تحديثات جديدة. افتح همزة وصل.":"افتح همزة وصل للاطلاع."]}
+ const ik=nw.find(k=>now[k]===ks[0])||"",A=[t+(fn?" — "+fn:""),nw.length>1?"وصلت "+String(nw.length).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])+" تحديثات جديدة. افتح همزة وصل.":"افتح همزة وصل للاطلاع."];A.y=ks[0]==="g"?"gr":ks[0]==="a"?"ab":ks[0]==="x"?"nt":"new";A.i=ks[0]==="g"?"":ik;return A}
 return{read,keys,title,TT}})();
 if(typeof module!=="undefined")module.exports=HWR;
 
@@ -59,9 +59,9 @@ async function knock(){const s=SCH(),S=s&&await IDB.get("s"+s);if(!S)return null
   if(!P)continue;const t=HWR.title(P,K,d.m.n);if(t){n++;if(!best)best=Object.assign(t,{c})}}catch(e){}}
  return best}
 self.addEventListener("push",e=>{if(!SCH())return;
- e.waitUntil(knock().catch(()=>null).then(t=>self.registration.showNotification(t?t[0]:"وصل جديد من المدرسة",{body:t?t[1]:"افتح همزة وصل للاطلاع.",icon:new URL("icon-192.png",self.location).href,badge:new URL("icon-192.png",self.location).href,dir:"rtl",lang:"ar",tag:"hw"+SCH(),data:{c:t&&t.c||""}})))});
-self.addEventListener("notificationclick",e=>{if(!SCH())return;e.notification.close();const u=new URL("../../",self.registration.scope).href+(e.notification.data&&e.notification.data.c?"#k="+e.notification.data.c:"");
- e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(L=>{const w=L.find(x=>x.url.indexOf(new URL("../../",self.registration.scope).href)===0);return w?w.focus():clients.openWindow(u)}))});
+ e.waitUntil(knock().catch(()=>null).then(t=>self.registration.showNotification(t?t[0]:new Date().getDay()===4?"الملخص الأسبوعي":"وصل جديد من المدرسة",{body:t?t[1]:new Date().getDay()===4?"ملخص هذا الأسبوع جاهز. افتح همزة وصل.":"افتح همزة وصل للاطلاع.",icon:new URL("icon-192.png",self.location).href,badge:new URL("icon-192.png",self.location).href,dir:"rtl",lang:"ar",tag:"hw"+SCH()+(t&&t.c||"")+Date.now(),renotify:true,data:{c:t&&t.c||"",t:t&&t.y||"",i:t&&t.i||""}})))});
+self.addEventListener("notificationclick",e=>{if(!SCH())return;e.notification.close();const D=e.notification.data||{},u=new URL("../../",self.registration.scope).href+(D.c?"#k="+D.c+(D.t?"&t="+D.t:"")+(D.i?"&i="+encodeURIComponent(D.i):""):"");
+ e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(L=>{const w=L.find(x=>x.url.indexOf(new URL("../../",self.registration.scope).href)===0);if(w&&D.c){w.postMessage({hw:1,c:D.c,t:D.t||"",i:D.i||""});return w.focus()}return w?w.focus():clients.openWindow(u)}))});
 
 if(!/\/p\/\d{7}\/$/.test(self.registration.scope)){importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js");
 firebase.initializeApp({"apiKey": "AIzaSyBE8VFj-TMmNbY-vRftqH51QAOZPaEOoBM", "authDomain": "digital-teacher-c7db9.firebaseapp.com", "projectId": "digital-teacher-c7db9", "storageBucket": "digital-teacher-c7db9.firebasestorage.app", "messagingSenderId": "766882495987", "appId": "1:766882495987:web:28b8cab69bfa557d5d6686"});
