@@ -1,38 +1,63 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الأستاذ الرقمي — إكمال الربط</title>
 <style>
-html,body{margin:0;height:100%;background:#0c1a16;color:#f4efe0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
-.w{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
-.c{max-width:420px;width:100%;background:#13271f;border:1px solid #c9a24b55;border-radius:20px;padding:28px 22px;text-align:center}
-h1{font-size:22px;margin:8px 0 10px}p{line-height:1.8;margin:6px 0;color:#d9d3c0}
-.i{font-size:54px}a.b{display:inline-block;margin-top:14px;background:#c9a24b;color:#1a1405;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 22px}
-small{display:block;margin-top:14px;color:#9aa89f;direction:ltr;word-break:break-all}
+html,body{margin:0;min-height:100%;background:#F4F1E8;color:#06140F;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;font-weight:800}
+*{font-weight:800}b,h1,.b{font-weight:900}
+.w{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.c{max-width:440px;width:100%;background:#fff;border:2px solid #0F5132;border-radius:22px;padding:24px 18px;text-align:center;box-sizing:border-box}
+h1{font-size:22px;margin:6px 0 8px;color:#06140F}p{line-height:1.9;margin:6px 0;color:#06140F;font-size:16px}
+.i{font-size:50px}
+.b{display:block;margin:16px 0 6px;background:#0F5132;color:#fff;text-decoration:none;border-radius:16px;padding:18px 16px;font-size:20px}
+.g{margin:14px 0 4px;text-align:right;border:2px solid #0F5132;border-radius:16px;padding:12px;background:#F4F1E8}
+.gh{font-size:15px;margin-bottom:8px;color:#06140F}
+.m{background:#fff;border:2px solid #9AA6A0;border-radius:12px;padding:10px;margin-bottom:8px}
+.mt{font-size:14px;color:#06140F;margin-bottom:8px}
+.r{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:10px;padding:9px 10px;margin:6px 0;font-size:14.5px;line-height:1.6}
+.no{background:#FDECEC;color:#7F1010;border:2px dashed #B42318}.no span{white-space:nowrap;color:#B42318;font-size:14px}
+.no.bl{background:#1A56DB;color:#fff;border:2px dashed #fff;outline:2px dashed #B42318}.no.bl span{color:#fff}
+.ok{background:#E3F4EA;color:#06140F;border:2px solid #0F5132}.ok span{white-space:nowrap;color:#0F5132;font-size:14px}
+small{display:block;margin-top:12px;color:#24312B;direction:ltr;word-break:break-all;font-size:13px}
 </style></head><body><div class="w"><div class="c" id="c"><div class="i">⏳</div><h1>جارٍ إكمال الربط…</h1><p>لحظات من فضلك.</p></div></div>
 <script>
 /* صفحة العودة من Google: تبدّل الرمز برمز الدخول ثم ترسله مشفّراً (AES-GCM) إلى التطبيق عبر Firestore.
-   المفتاح لا يُحفظ هنا ولا في الخادم: يأتي في معامل state ويبقى بين التطبيق وهذه الصفحة. */
+   المفتاح لا يُحفظ هنا ولا في الخادم: يأتي في معامل state ويبقى بين التطبيق وهذه الصفحة.
+   state = جلسة.مفتاح[.نوع]   النوع: d = نسخ Drive، s = خادم همزة وصل. النسخ القديمة ترسل جزأين فقط. */
 var CID="862276133932-nhev6akggv33ri2hakf6aeomudrp2tka.apps.googleusercontent.com",PX="https://script.google.com/macros/s/AKfycbyW08c-Yklk0YkpL_s5Ld8cdvqfA74u66YkshmjBkmyaDIW5p9k_SVqz0g2kFCGC5lRdw/exec",PID="digital-teacher-c7db9",KEY="AIzaSyBE8VFj-TMmNbY-vRftqH51QAOZPaEOoBM";
 var RU=location.origin+location.pathname;
+var SC={d:"https://www.googleapis.com/auth/drive.appdata openid email profile",s:"https://www.googleapis.com/auth/script.projects https://www.googleapis.com/auth/script.deployments"};
 function u8(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return Uint8Array.from(atob(t),function(c){return c.charCodeAt(0)})}
 function b64(u){var s="";for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
 function show(ic,h,p,extra){document.getElementById("c").innerHTML='<div class="i">'+ic+'</div><h1>'+h+'</h1><p>'+p+'</p>'+(extra||"")}
-function back(){return '<p>أغلق هذه الصفحة وافتح تطبيق «الأستاذ الرقمي» — الربط يكتمل وحده خلال ثوانٍ.</p>'}
+function back(){return '<p>ارجع إلى تطبيق «الأستاذ الرقمي»، يكمل وحده خلال ثوانٍ.</p>'}
+function kindOf(sc){sc=sc||"";return /script\./.test(sc)?"s":/drive|openid|userinfo|email|profile/.test(sc)?"d":""}
+function has(k,sc){sc=sc||"";return k==="s"?/script\.projects/.test(sc)&&/script\.deployments/.test(sc):k==="d"?/drive\.appdata/.test(sc):true}
+function again(k,st){return "https://accounts.google.com/o/oauth2/v2/auth?"+new URLSearchParams({client_id:CID,redirect_uri:RU,response_type:"code",scope:SC[k],access_type:"offline",prompt:"consent",state:st}).toString()}
+function guide(k){return '<div class="g"><div class="gh">إن ظهرت شاشة «لم تتحقّق Google من هذا التطبيق»:</div><div class="m">'+
+ '<div class="r no">بريد المطوّر ✉️<span>✗ لا تضغطه</span></div>'+
+ '<div class="r no bl">الرجوع إلى بر الأمان<span>✗ لا تضغطه</span></div>'+
+ '<div class="r ok">١- «متقدّم» (رابط صغير أسفل البطاقة)<span>✓ اضغط</span></div>'+
+ '<div class="r ok">٢- «الانتقال إلى … github.io (غير آمن)»<span>✓ اضغط</span></div></div>'+
+ '<div class="r ok">٣- '+(k==="s"?"فعّل المربّعين ☑ كليهما":"فعّل مربّع Google Drive ☑")+' ثم «متابعة»<span>✓</span></div></div>'}
+function retry(k,st,h,p){show("☝️",h,p,'<a class="b" href="'+again(k,st)+'">أكمل الربط</a>'+guide(k))}
 (async function(){
  try{
   var q=new URLSearchParams(location.search),code=q.get("code"),st=q.get("state")||"";
-  if(q.get("error")){show("⚠️","لم يكتمل الإذن","ألغيتَ الموافقة أو رفضتها من Google. ارجع إلى التطبيق وأعد المحاولة.");return}
-  var parts=st.split(".");if(!code||parts.length!==2||!/^[a-z0-9]{24}$/.test(parts[0])){show("⚠️","رابط غير صالح","ابدأ الربط من داخل التطبيق.");return}
+  var parts=st.split(".");if((parts.length!==2&&parts.length!==3)||!/^[a-z0-9]{24}$/.test(parts[0])||!/^[A-Za-z0-9_-]{43}$/.test(parts[1])){show("⚠️","رابط غير صالح","ابدأ الربط من داخل التطبيق.");return}
+  var k=parts[2]==="s"||parts[2]==="d"?parts[2]:"";
+  if(q.get("error")){if(k){retry(k,st,"لم تكتمل الموافقة","اضغط الزر، واختر الحساب نفسه، واتبع الصورة.");return}
+   show("⚠️","لم تكتمل الموافقة","ارجع إلى التطبيق واضغط الزر نفسه مرة أخرى.");return}
+  if(!code){show("⚠️","رابط غير صالح","ابدأ الربط من داخل التطبيق.");return}
   var r=await fetch(PX,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({grant_type:"authorization_code",code:code})});
-  var o=await r.json();
-  var noscope=!!o.access_token&&!/drive\.appdata/.test(o.scope||"");if(noscope)o.error="noscope";var payload=JSON.stringify(o.access_token&&!noscope?{access_token:o.access_token,refresh_token:o.refresh_token||"",expires_in:o.expires_in||3600}:{error:o.error||"x"});
+  var o=await r.json(),gs=o.scope||q.get("scope")||"";k=k||kindOf(gs);
+  if(o.access_token&&k&&!has(k,gs)){retry(k,st,"بقي مربّع واحد",k==="s"?"لم تُفعَّل كل المربّعات في شاشة Google. اضغط الزر وفعّل المربّعين ☑ ثم «متابعة».":"لم يُفعَّل مربّع Google Drive. اضغط الزر وفعّله ☑ ثم «متابعة».");return}
+  var payload=JSON.stringify(o.access_token?{access_token:o.access_token,refresh_token:o.refresh_token||"",expires_in:o.expires_in||3600}:{error:o.error||"x"});
   var key=await crypto.subtle.importKey("raw",u8(parts[1]),"AES-GCM",false,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(12));
   var ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,new TextEncoder().encode(payload)));
   var all=new Uint8Array(12+ct.length);all.set(iv,0);all.set(ct,12);
   var w=await fetch("https://firestore.googleapis.com/v1/projects/"+PID+"/databases/(default)/documents/oauth_sessions?documentId="+parts[0]+"&key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{d:{stringValue:b64(all)},t:{integerValue:String(Date.now())}}})});
   if(!w.ok)throw new Error("fs"+w.status);
-  if(noscope){show("⚠️","لم تُفعَّل صلاحية Drive","في شاشة Google كانت خانة <b>Google Drive</b> غير مفعّلة. ارجع إلى التطبيق واضغط «مزامنة الآن» ثم فعّل المربع ☑ بجانب Drive واضغط «متابعة».");return}
-  if(!o.access_token){show("⚠️","تعذّر الربط","رفضت Google الطلب ("+(o.error||"")+"). أعد المحاولة من التطبيق.");return}
-  show("✅","تم الربط بنجاح","يمكنك الآن العودة إلى التطبيق.",back());
- }catch(e){show("⚠️","تعذّر إكمال الربط","تحقق من الإنترنت ثم أعد المحاولة من التطبيق.","<small>"+String(e&&e.message||e)+"</small>")}
+  if(!o.access_token){show("⚠️","تعذّر الربط","رفضت Google الطلب. ارجع إلى التطبيق واضغط الزر نفسه مرة أخرى.");return}
+  show("✅","تم الربط بنجاح","",back());
+ }catch(e){show("⚠️","تعذّر إكمال الربط","تحقق من الإنترنت، ثم ارجع إلى التطبيق واضغط الزر نفسه مرة أخرى.","<small>"+String(e&&e.message||e).replace(/[<>&]/g,"")+"</small>")}
 })();
 </script></body></html>
