@@ -34,11 +34,11 @@ var HWR=(function(){
 async function read(r,c){
  const key=await HWC.skey(c),P=[];for(const s in r.p){try{P.push(await HWC.dec(key,r.p[s]))}catch(e){}}
  if(!P.length)return null;
- const m=(P.find(p=>p.m&&p.m.rk)||P[0]).m||{},g={},ab=[],ev=[],nt=[];let res=null,sch=null,fe=null;
- P.forEach(p=>{if(p.g)Object.keys(p.g).forEach(sb=>{const o=g[sb]=g[sb]||{v:{},lo:p.lo||[],by:p.by||""};Object.assign(o.v,p.g[sb])});(p.ab||[]).forEach(a=>ab.push({d:a[0],sub:a[1]||p.sub||""}));(p.ev||[]).forEach(e=>ev.push(e));if(p.r)res=p.r;if(p.fe&&+p.fe.t>0&&Array.isArray(p.fe.l))fe=p.fe});
+ const m=(P.find(p=>p.m&&p.m.rk)||P[0]).m||{},g={},ab=[],ev=[],nt=[];let res=null,sch=null,fe=null;const py={};
+ P.forEach(p=>{if(p.g)Object.keys(p.g).forEach(sb=>{const o=g[sb]=g[sb]||{v:{},lo:p.lo||[],by:p.by||""};Object.assign(o.v,p.g[sb])});(p.ab||[]).forEach(a=>ab.push({d:a[0],sub:a[1]||p.sub||""}));(p.ev||[]).forEach(e=>ev.push(e));if(p.r)res=p.r;if(p.fe&&+p.fe.t>0&&Array.isArray(p.fe.l))fe=p.fe;(Array.isArray(p.py)?p.py:[]).forEach(y=>{if(!y||typeof y.y!=="string")return;const o=py[y.y]=py[y.y]||{y:y.y,g:{},ab:0,cl:""};if(y.cl)o.cl=y.cl;o.ab+=+y.ab||0;Object.keys(y.g||{}).forEach(sb=>{const q=o.g[sb]=o.g[sb]||{v:{},lo:y.lo||[]};Object.assign(q.v,y.g[sb])})})});
  if(m.rk){const k=await HWC.rkey(m.rk);for(const s in r.n||{}){try{const o=await HWC.dec(k,r.n[s]);if(o.sch)sch=o.sch;(o.l||[]).forEach(n=>{if(n.au==="all"||n.au===m.cl+"|"+m.se)nt.push(Object.assign({by:o.by},n))})}catch(e){}}}
  ab.sort((a,b)=>b.d.localeCompare(a.d));ev.sort((a,b)=>b.id.localeCompare(a.id));nt.sort((a,b)=>b.id.localeCompare(a.id));
- return{m,g,ab,ev,nt,r:res,sch,fe,ts:Date.now()}}
+ return{m,g,ab,ev,nt,r:res,sch,fe,py:Object.keys(py).sort().reverse().map(k=>py[k]),ts:Date.now()}}
 /* بصمة كل عنصر ونوعه، لمعرفة الجديد بين مرتين */
 function keys(d){const K={};if(!d)return K;
  d.ev.forEach(e=>{K["e"+e.id]=e.t});d.nt.forEach(n=>{K["n"+n.id]="x"});d.ab.forEach(a=>{K["a"+a.d+a.sub]="a"});
@@ -63,6 +63,11 @@ self.addEventListener("push",e=>{if(!SCH())return;
  e.waitUntil(knock().catch(()=>null).then(t=>clients.matchAll({type:"window",includeUncontrolled:true}).then(L=>{L.forEach(w=>{try{w.postMessage({hw:1,rf:1})}catch(x){}});return t}).catch(()=>t)).then(t=>self.registration.showNotification(t?t[0]:new Date().getDay()===4?"الملخص الأسبوعي":"وصل جديد من المدرسة",{body:t?t[1]:new Date().getDay()===4?"ملخص هذا الأسبوع جاهز. افتح همزة وصل.":"افتح همزة وصل للاطلاع.",icon:new URL("icon-192.png",self.location).href,badge:new URL("icon-192.png",self.location).href,dir:"rtl",lang:"ar",tag:"hw"+SCH()+(t&&t.c||"")+Date.now(),renotify:true,data:{c:t&&t.c||"",t:t&&t.y||"",i:t&&t.i||""}})))});
 self.addEventListener("notificationclick",e=>{if(!SCH())return;e.notification.close();const D=e.notification.data||{},u=new URL("../../",self.registration.scope).href+(D.c?"#k="+D.c+(D.t?"&t="+D.t:"")+(D.i?"&i="+encodeURIComponent(D.i):""):"");
  e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(L=>{const w=L.find(x=>x.url.indexOf(new URL("../../",self.registration.scope).href)===0);if(w&&D.c){w.postMessage({hw:1,c:D.c,t:D.t||"",i:D.i||""});return w.focus()}return w?w.focus():clients.openWindow(u)}))});
+
+/* هاتف المدير: إشعار واحد عند رسالة من وليّ أمر، بلا محتوى */
+const ADS=()=>{const m=/\/a\/(\d{7})\/$/.exec(self.registration.scope);return m?m[1]:""};
+self.addEventListener("push",e=>{if(!ADS())return;e.waitUntil(self.registration.showNotification("رسالة جديدة من وليّ أمر",{body:"افتح الأستاذ الرقمي ← همزة وصل للاطلاع والرد.",icon:new URL("icon-192.png",self.location).href,badge:new URL("icon-192.png",self.location).href,dir:"rtl",lang:"ar",tag:"hwa"+ADS(),renotify:true}))});
+self.addEventListener("notificationclick",e=>{if(!ADS())return;e.notification.close()});
 
 if(!/\/p\/\d{7}\/$/.test(self.registration.scope)){importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js");
 firebase.initializeApp({"apiKey": "AIzaSyBE8VFj-TMmNbY-vRftqH51QAOZPaEOoBM", "authDomain": "digital-teacher-c7db9.firebaseapp.com", "projectId": "digital-teacher-c7db9", "storageBucket": "digital-teacher-c7db9.firebasestorage.app", "messagingSenderId": "766882495987", "appId": "1:766882495987:web:28b8cab69bfa557d5d6686"});
