@@ -1,5 +1,5 @@
 /* همزة وصل — عامل الخدمة: إشعارات + عمل بلا إنترنت */
-const C="hw-v5";
+const C="hw-v6";
 self.addEventListener("install",e=>{self.skipWaiting();if(/\/p\/\d{7}\/$/.test(self.registration.scope))return;e.waitUntil(caches.open(C).then(c=>c.addAll(["./","icon-192.png","fonts/cairo.woff2"])).catch(()=>{}))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||!u.pathname.includes("/hamza/"))return;
@@ -34,21 +34,27 @@ var HWR=(function(){
 async function read(r,c){
  const key=await HWC.skey(c),P=[];for(const s in r.p){try{P.push(await HWC.dec(key,r.p[s]))}catch(e){}}
  if(!P.length)return null;
- const m=(P.find(p=>p.m&&p.m.rk)||P[0]).m||{},g={},ab=[],ev=[],nt=[];let res=null,sch=null,fe=null;const py={};
- P.forEach(p=>{if(p.g)Object.keys(p.g).forEach(sb=>{const o=g[sb]=g[sb]||{v:{},lo:p.lo||[],by:p.by||""};Object.assign(o.v,p.g[sb])});(p.ab||[]).forEach(a=>ab.push({d:a[0],sub:a[1]||p.sub||""}));(p.ev||[]).forEach(e=>ev.push(e));if(p.r)res=p.r;if(p.fe&&+p.fe.t>0&&Array.isArray(p.fe.l))fe=p.fe;(Array.isArray(p.py)?p.py:[]).forEach(y=>{if(!y||typeof y.y!=="string")return;const o=py[y.y]=py[y.y]||{y:y.y,g:{},ab:0,cl:""};if(y.cl)o.cl=y.cl;o.ab+=+y.ab||0;Object.keys(y.g||{}).forEach(sb=>{const q=o.g[sb]=o.g[sb]||{v:{},lo:y.lo||[]};Object.assign(q.v,y.g[sb])})})});
- if(m.rk){const k=await HWC.rkey(m.rk);for(const s in r.n||{}){try{const o=await HWC.dec(k,r.n[s]);if(o.sch)sch=o.sch;(o.l||[]).forEach(n=>{if(n.au==="all"||n.au===m.cl+"|"+m.se)nt.push(Object.assign({by:o.by},n))})}catch(e){}}}
+ const m=(P.find(p=>p.m&&p.m.rk)||P[0]).m||{},g={},ab=[],ev=[],nt=[],TL=[],EX=[],HW=[],AC=[],ck=m.cl+"|"+m.se;let res=null,sch=null,fe=null,adm=null;const py={};
+ P.forEach(p=>{if(p.g)Object.keys(p.g).forEach(sb=>{const o=g[sb]=g[sb]||{v:{},lo:p.lo||[],by:p.by||""};Object.assign(o.v,p.g[sb])});(p.ab||[]).forEach(a=>ab.push({d:a[0],sub:a[1]||p.sub||""}));(p.ev||[]).forEach(e=>ev.push(e));if(p.r)res=p.r;if(p.tt&&Array.isArray(p.tt.l))TL.push({t:+p.tt.t||0,l:p.tt.l,tm:p.tt.tm||[],by:p.by||"",sub:p.sub||""});(Array.isArray(p.ex)?p.ex:[]).forEach(e=>{if(e&&e.id&&Array.isArray(e.l))EX.push(e)});(Array.isArray(p.hw)?p.hw:[]).forEach(h=>{if(h&&h.id)HW.push(Object.assign({by:p.by||""},h))});(Array.isArray(p.ac)?p.ac:[]).forEach(a=>{if(a&&a.id)AC.push(Object.assign({by:p.by||""},a))});(Array.isArray(p.nt)?p.nt:[]).forEach(n=>{if(n&&n.id&&n.au===ck)nt.push(Object.assign({by:p.by||""},n))});if(p.fe&&+p.fe.t>0&&Array.isArray(p.fe.l))fe=p.fe;(Array.isArray(p.py)?p.py:[]).forEach(y=>{if(!y||typeof y.y!=="string")return;const o=py[y.y]=py[y.y]||{y:y.y,g:{},ab:0,cl:""};if(y.cl)o.cl=y.cl;o.ab+=+y.ab||0;Object.keys(y.g||{}).forEach(sb=>{const q=o.g[sb]=o.g[sb]||{v:{},lo:y.lo||[]};Object.assign(q.v,y.g[sb])})})});
+ if(m.rk){const k=await HWC.rkey(m.rk);for(const s in r.n||{}){try{const o=await HWC.dec(k,r.n[s]);if(o.sch)sch=o.sch;if((o.tt||o.ex||o.x)&&(!adm||(+o.t||0)>(+adm.t||0)))adm=o;(o.l||[]).forEach(n=>{if(n.au==="all"||n.au===m.cl+"|"+m.se)nt.push(Object.assign({by:o.by},n))})}catch(e){}}}
+ let tt=null;const at=adm&&adm.tt&&adm.tt[ck],ax=adm&&Array.isArray(adm.x)&&adm.x.includes(ck);
+ if(at&&Array.isArray(at.l)&&at.l.length)tt={l:at.l,tm:adm.tm||[],t:+adm.t||0,a:1};
+ else if(!ax&&TL.length){const S={};let tm=[],t=0;TL.sort((a,b)=>a.t-b.t).forEach(x=>{if(x.t>=t){t=x.t;if(x.tm&&x.tm.length)tm=x.tm}x.l.forEach(l=>{S[l[0]+"|"+l[1]]=[+l[0],+l[1],String(l[2]||""),x.by]})});const l=Object.values(S).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(l.length)tt={l,tm,t}}
+ const exs={};(adm&&adm.ex&&adm.ex[ck]||[]).concat(EX).forEach(e=>{if(!exs[e.id])exs[e.id]=e});
+ const hws={};HW.forEach(h=>hws[h.id]=h);const acs={};AC.forEach(a=>{if(!acs[a.id]||(a.ph&&!acs[a.id].ph))acs[a.id]=a});
+ const nts={};nt.forEach(n=>{if(!nts[n.id])nts[n.id]=n});nt.length=0;Object.keys(nts).forEach(k=>nt.push(nts[k]));
  ab.sort((a,b)=>b.d.localeCompare(a.d));ev.sort((a,b)=>b.id.localeCompare(a.id));nt.sort((a,b)=>b.id.localeCompare(a.id));
- return{m,g,ab,ev,nt,r:res,sch,fe,py:Object.keys(py).sort().reverse().map(k=>py[k]),ts:Date.now()}}
+ return{m,g,ab,ev,nt,tt,ex:Object.keys(exs).map(k=>exs[k]),hw:Object.keys(hws).map(k=>hws[k]).sort((a,b)=>String(a.due).localeCompare(String(b.due))),ac:Object.keys(acs).map(k=>acs[k]).sort((a,b)=>String(b.d).localeCompare(String(a.d))),r:res,sch,fe,py:Object.keys(py).sort().reverse().map(k=>py[k]),ts:Date.now()}}
 /* بصمة كل عنصر ونوعه، لمعرفة الجديد بين مرتين */
 function keys(d){const K={};if(!d)return K;
  d.ev.forEach(e=>{K["e"+e.id]=e.t});d.nt.forEach(n=>{K["n"+n.id]="x"});d.ab.forEach(a=>{K["a"+a.d+a.sub]="a"});
  Object.keys(d.g).forEach(sb=>{const v=d.g[sb].v;Object.keys(v).forEach(k=>{K["g"+sb+"|"+k+"|"+v[k]]="g"})});
- if(d.r)K["r"+d.r.v]="r";return K}
-const ORD="sarexqtnwfpg",TT={s:"استدعاء ولي أمر",a:"تسجيل غياب",r:"النتيجة النهائية",e:"تبليغ امتحان",x:"إعلان من المدرسة",q:"رسالة من المدرسة",t:"شكر وتقدير",n:"ملاحظة من المدرسة",w:"الملخص الأسبوعي",f:"تذكير بقسط",p:"إذن استلام",g:"درجات جديدة"};
+ if(d.r)K["r"+d.r.v]="r";const hs=x=>{let h=5381;x=JSON.stringify(x);for(let i=0;i<x.length;i++)h=((h*33)^x.charCodeAt(i))>>>0;return h.toString(36)};if(d.tt&&d.tt.l&&d.tt.l.length)K["j"+hs(d.tt.l)]="j";(d.ex||[]).forEach(e=>{K["k"+e.id+hs(e.l)]="k"});(d.hw||[]).forEach(h=>{K["h"+h.id]="h"});(d.ac||[]).forEach(a=>{K["v"+a.id]="v"});return K}
+const ORD="sarekxqthvjnwfpg",TT={s:"استدعاء ولي أمر",a:"تسجيل غياب",r:"النتيجة النهائية",e:"تبليغ امتحان",x:"إعلان من المدرسة",q:"رسالة من المدرسة",t:"شكر وتقدير",n:"ملاحظة من المدرسة",w:"الملخص الأسبوعي",f:"تذكير بقسط",p:"إذن استلام",g:"درجات جديدة",j:"تغيّر جدول الحصص",k:"جدول الامتحانات",h:"واجب جديد",v:"نشاط جديد"};
 /* عنوان الإشعار من الفرق: أهم نوع جديد أولاً */
 function title(prev,now,name){const nw=Object.keys(now).filter(k=>!(k in prev));if(!nw.length)return null;
  const ks=nw.map(k=>now[k]).sort((a,b)=>(ORD.indexOf(a)+99)%99-(ORD.indexOf(b)+99)%99),t=TT[ks[0]]||"وصل جديد من المدرسة",fn=String(name||"").trim().split(/\s+/)[0]||"";
- const ik=nw.find(k=>now[k]===ks[0])||"",A=[t+(fn?" — "+fn:""),nw.length>1?"وصلت "+String(nw.length).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])+" تحديثات جديدة. افتح همزة وصل.":"افتح همزة وصل للاطلاع."];A.y=ks[0]==="g"?"gr":ks[0]==="a"?"ab":ks[0]==="x"?"nt":"new";A.i=ks[0]==="g"?"":ik;return A}
+ const ik=nw.find(k=>now[k]===ks[0])||"",A=[t+(fn?" — "+fn:""),nw.length>1?"وصلت "+String(nw.length).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])+" تحديثات جديدة. افتح همزة وصل.":"افتح همزة وصل للاطلاع."];A.y=ks[0]==="g"?"gr":ks[0]==="a"?"ab":ks[0]==="x"?"nt":ks[0]==="j"||ks[0]==="k"?"tt":ks[0]==="v"?"ac":"new";A.i=ks[0]==="g"?"":ik;return A}
 return{read,keys,title,TT}})();
 if(typeof module!=="undefined")module.exports=HWR;
 
