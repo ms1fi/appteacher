@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://ms1fi.github.io/appteacher/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-<url><loc>https://ms1fi.github.io/appteacher/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://ms1fi.github.io/appteacher/</loc><lastmod>2026-12-17</lastmod><image:image><image:loc>https://ms1fi.github.io/appteacher/assets/og.jpg</image:loc></image:image><image:image><image:loc>https://ms1fi.github.io/appteacher/assets/home.webp</image:loc></image:image><image:image><image:loc>https://ms1fi.github.io/appteacher/assets/tools.webp</image:loc></image:image><image:image><image:loc>https://ms1fi.github.io/appteacher/assets/dark.webp</image:loc></image:image></url>
+<url><loc>https://ms1fi.github.io/appteacher/hamza-wasl.html</loc><lastmod>2026-12-17</lastmod><image:image><image:loc>https://ms1fi.github.io/appteacher/assets/hamza-app.webp</image:loc></image:image></url>
+<url><loc>https://ms1fi.github.io/appteacher/privacy.html</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
