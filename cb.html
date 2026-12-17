@@ -21,7 +21,9 @@ small{display:block;margin-top:12px;color:#24312B;direction:ltr;word-break:break
 <script>
 /* صفحة العودة من Google: تبدّل الرمز برمز الدخول ثم ترسله مشفّراً (AES-GCM) إلى التطبيق عبر Firestore.
    المفتاح لا يُحفظ هنا ولا في الخادم: يأتي في معامل state ويبقى بين التطبيق وهذه الصفحة.
-   state = جلسة.مفتاح[.نوع]   النوع: d = نسخ Drive، s = خادم همزة وصل. النسخ القديمة ترسل جزأين فقط. */
+   state = جلسة.مفتاح[.نوع]   النوع: d = نسخ Drive، s = خادم همزة وصل، s2…s9 = خادم همزة وصل بربط Google آخر
+   (لما يمتلئ الربط الأول قبل التوثيق). الربط الآخر يرجع برمز الدخول مباشرة (#access_token) بلا رمز سري.
+   رقم كل ربط آخر يُقرأ من gkeys.json على الموقع نفسه. النسخ القديمة ترسل جزأين فقط. */
 var CID="862276133932-nhev6akggv33ri2hakf6aeomudrp2tka.apps.googleusercontent.com",PX="https://script.google.com/macros/s/AKfycbyW08c-Yklk0YkpL_s5Ld8cdvqfA74u66YkshmjBkmyaDIW5p9k_SVqz0g2kFCGC5lRdw/exec",PID="digital-teacher-c7db9",KEY="AIzaSyBE8VFj-TMmNbY-vRftqH51QAOZPaEOoBM";
 var RU=location.origin+location.pathname;
 var SC={d:"https://www.googleapis.com/auth/drive.appdata openid email profile",s:"https://www.googleapis.com/auth/script.projects https://www.googleapis.com/auth/script.deployments"};
@@ -31,25 +33,30 @@ function show(ic,h,p,extra){document.getElementById("c").innerHTML='<div class="
 function back(){return '<p>ارجع إلى تطبيق «الأستاذ الرقمي»، يكمل وحده خلال ثوانٍ.</p>'}
 function kindOf(sc){sc=sc||"";return /script\./.test(sc)?"s":/drive|openid|userinfo|email|profile/.test(sc)?"d":""}
 function has(k,sc){sc=sc||"";return k==="s"?/script\.projects/.test(sc)&&/script\.deployments/.test(sc):k==="d"?/drive\.appdata/.test(sc):true}
-function again(k,st){return "https://accounts.google.com/o/oauth2/v2/auth?"+new URLSearchParams({client_id:CID,redirect_uri:RU,response_type:"code",scope:SC[k],access_type:"offline",prompt:"consent",state:st}).toString()}
+function again(k,st,n,cid){return "https://accounts.google.com/o/oauth2/v2/auth?"+new URLSearchParams(n>1?{client_id:cid,redirect_uri:RU,response_type:"token",scope:SC.s,prompt:"select_account",state:st}:{client_id:CID,redirect_uri:RU,response_type:"code",scope:SC[k],access_type:"offline",prompt:"consent",state:st}).toString()}
+async function cidOf(n){try{var r=await fetch("gkeys.json?t="+Date.now(),{cache:"no-store"}),j=await r.json();var e=(j.keys||[]).filter(function(x){return x&&x.k===n})[0];return e&&/^[0-9]{6,20}-[a-z0-9]{10,64}\.apps\.googleusercontent\.com$/.test(e.cid||"")?e.cid:""}catch(x){return ""}}
 function guide(k){return '<div class="g"><div class="gh">إن ظهرت شاشة «لم تتحقّق Google من هذا التطبيق»:</div><div class="m">'+
  '<div class="r no">بريد المطوّر ✉️<span>✗ لا تضغطه</span></div>'+
  '<div class="r no bl">الرجوع إلى بر الأمان<span>✗ لا تضغطه</span></div>'+
  '<div class="r ok">١- «متقدّم» (رابط صغير أسفل البطاقة)<span>✓ اضغط</span></div>'+
  '<div class="r ok">٢- «الانتقال إلى … github.io (غير آمن)»<span>✓ اضغط</span></div></div>'+
  '<div class="r ok">٣- '+(k==="s"?"فعّل المربّعين ☑ كليهما":"فعّل مربّع Google Drive ☑")+' ثم «متابعة»<span>✓</span></div></div>'}
-function retry(k,st,h,p){show("☝️",h,p,'<a class="b" href="'+again(k,st)+'">أكمل الربط</a>'+guide(k))}
+function retry(k,st,h,p,n,cid){if(n>1&&!cid){show("⚠️",h,"ارجع إلى التطبيق واضغط الزر نفسه مرة أخرى.");return}show("☝️",h,p,'<a class="b" href="'+again(k,st,n,cid)+'">أكمل الربط</a>'+guide(k))}
 (async function(){
  try{
-  var q=new URLSearchParams(location.search),code=q.get("code"),st=q.get("state")||"";
-  var parts=st.split(".");if((parts.length!==2&&parts.length!==3)||!/^[a-z0-9]{24}$/.test(parts[0])||!/^[A-Za-z0-9_-]{43}$/.test(parts[1])){show("⚠️","رابط غير صالح","ابدأ الربط من داخل التطبيق.");return}
-  var k=parts[2]==="s"||parts[2]==="d"?parts[2]:"";
-  if(q.get("error")){if(k){retry(k,st,"لم تكتمل الموافقة","اضغط الزر، واختر الحساب نفسه، واتبع الصورة.");return}
+  var q=new URLSearchParams(location.search),hs=new URLSearchParams(location.hash.slice(1)),code=q.get("code"),st=q.get("state")||hs.get("state")||"";
+  if(location.hash)try{history.replaceState(null,"",RU)}catch(x){}
+  var parts=st.split(".");if((parts.length!==2&&parts.length!==3)||!/^[a-z0-9]{24}$/.test(parts[0])||!/^[A-Za-z0-9_-]{43}$/.test(parts[1])||(parts.length===3&&!/^(s|d|s[2-9])$/.test(parts[2]))){show("⚠️","رابط غير صالح","ابدأ الربط من داخل التطبيق.");return}
+  var nk=/^s[2-9]$/.test(parts[2]||"")?+parts[2].slice(1):1,k=parts[2]?parts[2].charAt(0):"",cid=nk>1?await cidOf(nk):"";
+  if(q.get("error")||hs.get("error")){if(k){retry(k,st,"لم تكتمل الموافقة","اضغط الزر، واختر الحساب نفسه، واتبع الصورة.",nk,cid);return}
    show("⚠️","لم تكتمل الموافقة","ارجع إلى التطبيق واضغط الزر نفسه مرة أخرى.");return}
-  if(!code){show("⚠️","رابط غير صالح","ابدأ الربط من داخل التطبيق.");return}
-  var r=await fetch(PX,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({grant_type:"authorization_code",code:code})});
-  var o=await r.json(),gs=o.scope||q.get("scope")||"";k=k||kindOf(gs);
-  if(o.access_token&&k&&!has(k,gs)){retry(k,st,"بقي مربّع واحد",k==="s"?"لم تُفعَّل كل المربّعات في شاشة Google. اضغط الزر وفعّل المربّعين ☑ ثم «متابعة».":"لم يُفعَّل مربّع Google Drive. اضغط الزر وفعّله ☑ ثم «متابعة».");return}
+  var o,gs;
+  if(nk>1){var at=hs.get("access_token")||"";if(!at){show("⚠️","رابط غير صالح","ابدأ الربط من داخل التطبيق.");return}
+   o={access_token:at,expires_in:+hs.get("expires_in")||3600};gs=hs.get("scope")||""}
+  else{if(!code){show("⚠️","رابط غير صالح","ابدأ الربط من داخل التطبيق.");return}
+   var r=await fetch(PX,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({grant_type:"authorization_code",code:code})});
+   o=await r.json();gs=o.scope||q.get("scope")||"";k=k||kindOf(gs)}
+  if(o.access_token&&k&&!has(k,gs)){retry(k,st,"بقي مربّع واحد",k==="s"?"لم تُفعَّل كل المربّعات في شاشة Google. اضغط الزر وفعّل المربّعين ☑ ثم «متابعة».":"لم يُفعَّل مربّع Google Drive. اضغط الزر وفعّله ☑ ثم «متابعة».",nk,cid);return}
   var payload=JSON.stringify(o.access_token?{access_token:o.access_token,refresh_token:o.refresh_token||"",expires_in:o.expires_in||3600}:{error:o.error||"x"});
   var key=await crypto.subtle.importKey("raw",u8(parts[1]),"AES-GCM",false,["encrypt"]),iv=crypto.getRandomValues(new Uint8Array(12));
   var ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,new TextEncoder().encode(payload)));
