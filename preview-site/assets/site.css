@@ -1,0 +1,60 @@
+@font-face{font-family:"Cairo";src:url(cairo-b.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--g:#0b4f3a;--g2:#0e6a4d;--g3:#e3efe8;--iv:#f6f3ea;--tx:#0f1d17;--tx2:#24342c;--ln:#d9e3dc;--wh:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;font-weight:700;background:var(--iv);color:var(--tx);line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+a{color:var(--g2);font-weight:800}
+img{max-width:100%;height:auto;display:block}
+.w{max-width:1040px;margin:auto;padding:0 18px}
+.top{background:var(--g);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:19px;font-weight:800}
+.brand img{width:40px;height:40px;border-radius:11px}
+.nav nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav nav a{color:#fff;text-decoration:none;font-size:15px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.12)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;padding:26px 0 40px}
+.hero h1{font-size:44px;line-height:1.3;margin:0 0 6px;font-weight:900}
+.hero .lead{font-size:20px;margin:0 0 14px;color:#fff}
+.hero ul{margin:0 0 18px;padding:0 20px 0 0}
+.hero li{margin:3px 0;color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:18px;padding:12px 22px;border-radius:14px;background:#fff;color:var(--g);border:2px solid #fff}
+.btn.o{background:transparent;color:#fff}
+.btn.g{background:var(--g);color:#fff;border-color:var(--g)}
+.btn.gl{background:var(--wh);color:var(--g);border-color:var(--g)}
+.meta{font-size:15px;color:#fff;margin-top:10px}
+.phones{display:flex;gap:14px;justify-content:center}
+.phones img{width:46%;max-width:240px;border-radius:24px;border:5px solid #082e23;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.phones img:nth-child(2){margin-top:34px}
+section{padding:34px 0 6px}
+h2{font-size:29px;color:var(--g);margin:0 0 6px;font-weight:900;line-height:1.4}
+h3{font-size:20px;margin:0 0 4px;color:var(--tx);font-weight:800}
+.sub{margin:0 0 18px;color:var(--tx2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--wh);border:2px solid var(--ln);border-radius:18px;padding:14px 16px}
+.card p{margin:0;color:var(--tx2);font-size:16px}
+.ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--g);color:#fff;font-size:22px;margin-bottom:8px}
+.band{background:var(--g3);border-radius:22px;padding:22px 20px;margin-top:10px}
+.split{display:grid;grid-template-columns:1fr 280px;gap:24px;align-items:center}
+.split img{border-radius:24px;border:5px solid #0f1d17;box-shadow:0 10px 26px rgba(0,0,0,.18);max-width:280px;margin:auto}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--wh);border:2px solid var(--ln);border-radius:16px;padding:12px 16px 12px 16px;position:relative;padding-right:62px}
+.steps li:before{content:counter(s,arabic-indic);position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:900}
+details{background:var(--wh);border:2px solid var(--ln);border-radius:16px;padding:10px 16px;margin:8px 0}
+summary{font-weight:800;cursor:pointer;color:var(--tx)}
+details p{margin:8px 0 2px;color:var(--tx2)}
+.en{direction:ltr;text-align:left;font-family:system-ui,"Segoe UI",Arial,sans-serif;font-weight:600;font-size:16px}
+.en h2{font-size:24px}
+.foot{background:var(--g);color:#fff;margin-top:44px;padding:22px 0;font-size:15px}
+.foot a{color:#fff}
+.foot .w{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
+.note{background:var(--wh);border:2px solid var(--g);border-radius:16px;padding:12px 16px}
+@media (max-width:760px){
+ body{font-size:16px}
+ .hero{grid-template-columns:1fr;padding-top:14px}
+ .hero h1{font-size:34px}
+ .hero .lead{font-size:18px}
+ .split{grid-template-columns:1fr}
+ .nav nav a{font-size:14px;padding:5px 8px}
+ h2{font-size:25px}
+}
