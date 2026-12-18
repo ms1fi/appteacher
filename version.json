@@ -1,10 +1,10 @@
 {
- "code": 535,
- "v": "27.00",
+ "code": 536,
+ "v": "27.01",
  "html": "https://raw.githubusercontent.com/ms1fi/appteacher/main/app.html",
- "len": 5705886,
+ "len": 5706075,
  "shell": 501,
  "apk": "https://github.com/ms1fi/appteacher/raw/main/digital-teacher-v26.68.apk",
- "notes": "• أُلغي «الاشتراك»: التطبيق مجاني بكل أدواته.",
+ "notes": "• إصلاح: قائمة الأسماء التي تحذفها لا ترجع مرة ثانية.",
  "reinstall": false
 }
