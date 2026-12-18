@@ -1,10 +1,10 @@
 {
- "code": 534,
- "v": "26.99",
+ "code": 535,
+ "v": "27.00",
  "html": "https://raw.githubusercontent.com/ms1fi/appteacher/main/app.html",
- "len": 5744237,
+ "len": 5705886,
  "shell": 501,
  "apk": "https://github.com/ms1fi/appteacher/raw/main/digital-teacher-v26.68.apk",
- "notes": "• صفحة جديدة «الاشتراك» في ⚙️ الإعدادات (أعلى الشاشة): تفعيل التطبيق بكود هدية، ونقل التفعيل إلى هاتف جديد.",
+ "notes": "• أُلغي «الاشتراك»: التطبيق مجاني بكل أدواته.",
  "reinstall": false
 }
