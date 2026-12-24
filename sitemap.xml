@@ -2,5 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>https://ms1fi.github.io/appteacher/</loc><lastmod>2026-12-17</lastmod><image:image><image:loc>https://ms1fi.github.io/appteacher/assets/og.jpg</image:loc></image:image><image:image><image:loc>https://ms1fi.github.io/appteacher/assets/home.webp</image:loc></image:image><image:image><image:loc>https://ms1fi.github.io/appteacher/assets/tools.webp</image:loc></image:image><image:image><image:loc>https://ms1fi.github.io/appteacher/assets/dark.webp</image:loc></image:image></url>
 <url><loc>https://ms1fi.github.io/appteacher/hamza-wasl.html</loc><lastmod>2026-12-17</lastmod><image:image><image:loc>https://ms1fi.github.io/appteacher/assets/hamza-app.webp</image:loc></image:image></url>
-<url><loc>https://ms1fi.github.io/appteacher/privacy.html</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://ms1fi.github.io/appteacher/privacy.html</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://ms1fi.github.io/appteacher/terms.html</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>
