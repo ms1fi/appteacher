@@ -55,7 +55,7 @@
 </ul>
 
 <h2>٥. المساعد الذكي (اختياري)</h2>
-<p>عند استعمال ميزات الذكاء الاصطناعي (مثل توليد الأسئلة وخطة الدرس) يُرسَل نص طلبك فقط عبر وسيط (Cloudflare Workers) إلى خدمة Google Gemini للمعالجة. لا تُرسَل أسماء الطلبة أو بياناتهم ضمن هذه الطلبات إلا إذا كتبتها بنفسك في النص. وإن لم تستعمل هذه الميزة فلا يُرسَل شيء. ولا تُرسَل إليه أي بيانات من حسابك في Google.</p>
+<p>عند استعمال ميزات الذكاء الاصطناعي (مثل توليد الأسئلة وخطة الدرس) يُرسَل نص طلبك، والصور التي تختارها أنت إن أرفقتها (حتى ٣ صور)، عبر وسيط (Cloudflare Workers) إلى خدمة Google Gemini للمعالجة. لا تُرسَل سجلات الطلبة أو الجداول المحفوظة تلقائياً. لا تُرسَل أسماء الطلبة أو بياناتهم ضمن هذه الطلبات إلا إذا كتبتها بنفسك في النص. وإن لم تستعمل هذه الميزة فلا يُرسَل شيء. ولا تُرسَل إليه أي بيانات من حسابك في Google.</p>
 
 <h2>٦. مكتبات وخطوط من الإنترنت</h2>
 <p>يحمّل التطبيق بعض الخطوط والمكتبات (لتصدير Word وExcel وPDF والتعرّف على النص) من خدمات عامة مثل Google Fonts وjsDelivr وcdnjs وunpkg. تصلها طلبات تحميل عادية قد تتضمن عنوان الشبكة (IP) كأي موقع، دون بياناتك.</p>
@@ -101,7 +101,7 @@
 </ul>
 <p><b>Sign-in.</b> After consent, Google returns to a page on this site. A small helper run by the developer on Google Apps Script completes and refreshes the sign-in. The result is passed to the phone encrypted with a key only the phone holds, through a temporary Firebase Firestore record that the phone deletes as soon as it reads it.</p>
 <p><b>Hamzat Wasl.</b> Grades, attendance and messages are encrypted on the school's device before sending and can only be read with the code printed on the student's card. The server keeps encrypted text, anonymous notification addresses, page-open times and an admin activity log; no parent names or phone numbers. Schools that have not yet created their own server use a shared server run by the developer, which stores the same encrypted text and cannot read it. Parents' messages and photos are deleted after the school receives them or after a period the school chooses. A "delete all data from the server" button in school settings erases everything.</p>
-<p><b>AI assistant (optional).</b> Only the text of the teacher's request is sent through a Cloudflare Workers relay to Google Gemini. No Google account data is sent.</p>
+<p><b>AI assistant (optional).</b> Only the text of the teacher's request, and any images (up to 3) the teacher chooses to attach, are sent through a Cloudflare Workers relay to Google Gemini. Saved student records are not sent automatically, and no Google account data is sent.</p>
 <p><b>Limited Use.</b> Google user data is used only to provide the features above, inside the user's own account. It is not sold, not used for advertising, not transferred to third parties and not read by humans. The use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 <p><b>Deletion and revoking access.</b> Uninstall the app or clear its data to remove local data. Delete the Drive backup from Google Drive › Settings › Manage apps. Revoke access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
 <p><b>Children and ads.</b> The app is a tool for teachers and school staff and is not directed at children. It has no ads and no ad tracking.</p>
