@@ -1,10 +1,10 @@
 {
- "code": 537,
- "v": "27.10",
+ "code": 538,
+ "v": "27.11",
  "html": "https://raw.githubusercontent.com/ms1fi/appteacher/main/app.html",
- "len": 5889272,
+ "len": 5889112,
  "shell": 501,
  "apk": "https://github.com/ms1fi/appteacher/raw/main/digital-teacher-v26.68.apk",
- "notes": "• المصحّح بالكاميرا ونماذج أ/ب/ج وتحليل الفقرات\n• بوابة الحضور بالباركود ودوام المدرسين\n• النتائج النهائية والشهادات ولوحة المدرسة\n• التحضير اليومي والسلوك وملف الطالب والشرح بالصوت\n• همزة وصل: صفحة ولي الأمر أوضح وأقصر",
+ "notes": "• تسجيل الدخول بحساب Google صار عبر موقع التطبيق الجديد teacher.naqradigital.com",
  "reinstall": false
 }
