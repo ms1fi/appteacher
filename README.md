@@ -8,7 +8,7 @@
 - ⬇️ تحميل التطبيق: [digital-teacher-latest.apk](https://github.com/ms1fi/appteacher/raw/main/digital-teacher-latest.apk)
 - 🤝 همزة وصل للمدارس: https://teacher.naqradigital.com/hamza-wasl.html
 - 🔒 سياسة الخصوصية: https://teacher.naqradigital.com/privacy.html
-- 💬 تيليجرام: [@sa1fi](https://t.me/sa1fi)
+- 💬 التواصل: صفحة «نقرة رقمية» على [فيسبوك](https://www.facebook.com/naqradigital)
 
 ## أهم الأدوات
 
