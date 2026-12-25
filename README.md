@@ -4,10 +4,10 @@
 
 مجاني · بلا إعلانات · يعمل بدون إنترنت · بيانات الطلبة على هاتف المدرّس
 
-- 🌐 الموقع: https://ms1fi.github.io/appteacher/
+- 🌐 الموقع: https://teacher.naqradigital.com/
 - ⬇️ تحميل التطبيق: [digital-teacher-latest.apk](https://github.com/ms1fi/appteacher/raw/main/digital-teacher-latest.apk)
-- 🤝 همزة وصل للمدارس: https://ms1fi.github.io/appteacher/hamza-wasl.html
-- 🔒 سياسة الخصوصية: https://ms1fi.github.io/appteacher/privacy.html
+- 🤝 همزة وصل للمدارس: https://teacher.naqradigital.com/hamza-wasl.html
+- 🔒 سياسة الخصوصية: https://teacher.naqradigital.com/privacy.html
 - 💬 تيليجرام: [@sa1fi](https://t.me/sa1fi)
 
 ## أهم الأدوات
@@ -27,4 +27,4 @@
 
 ---
 
-**Digital Teacher** is a free Arabic Android app for teachers and school administrations in Iraq: printable grade records, exam paper writer, clash-free school timetable, attendance, official letters, Word/Excel/PowerPoint editors, and «Hamzat Wasl», a private school-to-home link for parents. Website: https://ms1fi.github.io/appteacher/
+**Digital Teacher** is a free Arabic Android app for teachers and school administrations in Iraq: printable grade records, exam paper writer, clash-free school timetable, attendance, official letters, Word/Excel/PowerPoint editors, and «Hamzat Wasl», a private school-to-home link for parents. Website: https://teacher.naqradigital.com/
