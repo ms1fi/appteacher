@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الأستاذ الرقمي — محرر المستندات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <meta name="description" content="محرر مستندات A4 دقيق: كتب رسمية وجداول وختم وتوقيع وطباعة مباشرة من الهاتف.">
 <style>
 :root{--green:#0b5d3b;--gold:#c9a227;--bg:#eef1ee;--card:#fff;--ink:#17211b;--mut:#5c6b61;--line:#d7ded8}
@@ -52,6 +53,18 @@ dialog{border:0;border-radius:16px;padding:16px;width:min(94vw,520px)}dialog::ba
 #wtPreview .wt-body{white-space:pre-wrap;text-align:justify;min-height:55mm}
 #wtPreview .wt-sig{text-align:left;margin-top:10mm}
 #wtPreview .wt-foot{position:absolute;bottom:10mm;right:16mm;left:16mm;text-align:center;color:#555;font-size:14px;border-top:1px solid #ccc;padding-top:6px}
+.att-item{display:flex;gap:6px;margin-bottom:6px}.att-item input{flex:1}
+.wt-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.wt-tools button{padding:10px 14px;font-weight:700;border-radius:10px}
+#wtTableGrid{overflow:auto;margin-top:8px}#wtTableGrid table{border-collapse:collapse;width:100%}
+#wtTableGrid td{border:1px solid var(--line);padding:2px}#wtTableGrid input{width:100%;border:0;padding:9px;font-size:15px}
+#wtTableGrid tr.hdr input{background:#e8f0ea;font-weight:800}
+#wtDocx .docx-wrapper{background:#e7ece7;padding:0}
+#wtDocx section.docx{box-shadow:0 4px 24px rgba(0,0,0,.18);margin:0 auto 14px}
+#wtStatus{font-size:13px;color:var(--mut);padding:6px 12px}
+@media print{body.print-wt #wtStatus{display:none!important}
+body.print-wt #wtDocx .docx-wrapper{background:#fff;padding:0}
+body.print-wt #wtDocx section.docx{box-shadow:none;margin:0;page-break-after:always}}
 @media print{body.print-wt header,body.print-wt .bar,body.print-wt .fields,body.print-wt .hint,body.print-wt #wtpl,body.print-wt .wrap{display:none!important}
 body.print-wt #wtPreviewWrap{display:block!important;padding:0;overflow:visible;background:#fff}
 body.print-wt #wtScale{transform:none!important;width:auto!important;height:auto!important}
@@ -64,7 +77,7 @@ body.print-wt #wtPreview{box-shadow:none;margin:0}}
 <header><div><b>📄 محرر المستندات</b><small>الأستاذ الرقمي — صفحة A4 كما تُطبع</small></div><button class="gold" id="printBtn">🖨️ اطبع</button></header>
 
 <section id="wtpl" aria-label="قالب وورد رسمي">
-<h2>🏛️ قالب وورد رسمي — كتابك نفسه، يعبّى ويُطبع فوراً</h2>
+<h2>🏛️ قالب وورد رسمي — كتابك نفسه بخطّه، مرافقات وجداول، يعبّى ويُطبع فوراً</h2>
 <p class="sub">اختر قالبك الرسمي (.docx) مرة واحدة فيُحفظ على جهازك. بعدها عبّي الحقول فقط، فيُنتج التطبيق نسخة وورد جديدة من <b>ملفك الأصلي نفسه</b> — بنفس الترويسة والخطوط المضمّنة والختم والتذييل — جاهزة للطباعة أو المشاركة وورد أو PDF بضغطة واحدة.</p>
 <div class="wt-row">
 <select id="wtSel" aria-label="اختر القالب"><option value="">— اختر قالباً محفوظاً —</option></select>
@@ -77,17 +90,32 @@ body.print-wt #wtPreview{box-shadow:none;margin:0}}
 <label>الموضوع (م:)<input id="wt-subj" value="طلب"></label>
 <label id="wt-numWrap">العدد<input id="wt-num"></label>
 <label id="wt-dateWrap">التاريخ<input id="wt-date"></label>
-<label class="wide">المضمون<textarea id="wt-body" rows="4" placeholder="اكتب مضمون الكتاب هنا..."></textarea></label>
-<label>المرافقات<input id="wt-att" placeholder="مثال: نسخة من الوثيقة"></label>
+<label class="wide">المضمون<textarea id="wt-body" rows="5" placeholder="اكتب مضمون الكتاب هنا... كل سطر فقرة جديدة"></textarea></label>
+<div class="wide wt-tools" style="margin-top:0">
+<label style="display:flex;gap:5px;align-items:center;color:var(--ink)"><input type="checkbox" id="wt-bold" style="width:auto"> مضمون عريض</label>
+<label style="color:var(--ink)">محاذاة المضمون <select id="wt-align"><option value="">كما في القالب</option><option value="right">يمين</option><option value="center">وسط</option><option value="both">ضبط</option></select></label>
+</div>
+<div class="wide"><span style="font-size:13px;color:var(--mut)">المرافقات</span>
+<div id="wtAttList"></div>
+<div class="wt-tools" style="margin-top:4px"><button type="button" id="wtAttAdd">➕ إضافة مرفق</button>
+<label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="wt-attNum" style="width:auto"> ترقيم المرافقات (١، ٢، ٣)</label></div></div>
+<div class="wide"><span style="font-size:13px;color:var(--mut)">جدول داخل الكتاب</span>
+<div class="wt-tools" style="margin-top:4px">
+<label>صفوف <input type="number" id="wt-tRows" value="3" min="1" max="30" style="width:64px"></label>
+<label>أعمدة <input type="number" id="wt-tCols" value="3" min="1" max="8" style="width:64px"></label>
+<button type="button" id="wtTableAdd">▦ إدراج جدول</button>
+<button type="button" id="wtTableDel" hidden>🗑️ حذف الجدول</button>
+<label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="wt-tHead" checked style="width:auto"> صف أول مظلّل (عناوين)</label>
+</div><div id="wtTableGrid"></div></div>
 </div>
 <div class="wt-actions" id="wtActions" hidden>
 <button class="pr" id="wtPrint">🖨️ اطبع</button>
 <button class="gold" id="wtWord">📘 شارك وورد</button>
 <button class="pr" id="wtPdf">📕 شارك PDF</button>
 </div>
-<p class="wt-note" id="wtNote">المعاينة أدناه تقريبية للشكل، أما ملف <b>الوورد</b> فهو قالبك الأصلي حرفياً. الـPDF يُولّد من المعاينة بدقة عالية، ولأعلى مطابقة رسمية شارك الوورد.</p>
+<p class="wt-note" id="wtNote">المعاينة أدناه تعرض <b>ملفك نفسه</b> بعد التعبئة — بنفس الترويسة والتذييل وخطوطه المضمّنة. وملف <b>الوورد</b> المُصدَّر هو قالبك الأصلي حرفياً. الـPDF والطباعة من هذه المعاينة بدقة عالية.</p>
 </section>
-<div id="wtPreviewWrap"><div id="wtScale"><div id="wtPreview"></div></div></div>
+<div id="wtPreviewWrap"><p id="wtStatus"></p><div id="wtScale"><div id="wtDocx"></div><div id="wtPreview" hidden></div></div></div>
 
 <div class="bar" role="toolbar" aria-label="أدوات المحرر">
 <select id="tpl" aria-label="القالب">
@@ -129,6 +157,7 @@ body.print-wt #wtPreview{box-shadow:none;margin:0}}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://unpkg.com/docx-preview@0.3.5/dist/docx-preview.min.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),page=$("page");
@@ -240,7 +269,8 @@ $("pdfBtn").onclick=async()=>{try{if(!window.jspdf)throw new Error("مكتبة P
  msg("حُفظ PDF بنفس شكل الصفحة تماماً ✓\nملاحظة: النص داخل هذا الـPDF صورة عالية الدقة، غير قابل للبحث.")}catch(e){msg(e.message)}};
 $("wordBtn").onclick=()=>{const html=`<html xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar"><head><meta charset="utf-8">
 <style>@page{size:A4;margin:16mm}body{font-family:'Noto Naskh Arabic',Amiri,serif;font-size:18px;line-height:1.9}table{width:100%;border-collapse:collapse}td,th{border:1px solid #333;padding:6px}</style>
-</head><body>${page.innerHTML}</body></html>`;
+</head><body>${page.innerHTML}<!-- editor-v2: true docx preview + embedded fonts + multi attachments + tables -->
+</body></html>`;
  dl(URL.createObjectURL(new Blob(["\ufeff"+html],{type:"application/msword"})),"مستند.doc");msg("حُفظ ملف Word قابل للتعديل ✓")};
 /* zoom / fit / autosave */
 function zoomF(){return (+$("zoom").value||100)/100}
@@ -277,10 +307,46 @@ const WT={
   }else run='<w:r><w:t xml:space="preserve">'+WT.xesc(val)+"</w:t></w:r>";
   return p.replace(/<\/w:p>$/,run+"</w:p>");
  },
+ /* استبدال نص فقرة كاملاً مع الحفاظ على تنسيقها */
+ setText(p,text){
+  if(/<w:t[^>]*>/.test(p)){let done=false;
+   return p.replace(/<w:t[^>]*>[\s\S]*?<\/w:t>/g,m=>done?"<w:t></w:t>":(done=true,'<w:t xml:space="preserve">'+WT.xesc(text)+"</w:t>"))}
+  return WT.appendVal(p,text);
+ },
+ /* جدول وورد حقيقي RTL بحدود وتظليل صف العناوين */
+ tableXml(tbl,sampleP){
+  if(!tbl||!tbl.rows||!tbl.rows.length)return "";
+  const cols=Math.max(...tbl.rows.map(r=>r.length));
+  const rPrM=(sampleP||"").match(/<w:rPr>[\s\S]*?<\/w:rPr>/);
+  const baseRPr=rPrM?rPrM[0]:"";
+  const cell=(txt,hdr)=>{
+   let rPr=baseRPr;
+   if(hdr&&rPr&&!/<w:b[\s/>]/.test(rPr))rPr=rPr.replace(/<\/w:rPr>/,"<w:b/><w:bCs/></w:rPr>");
+   if(hdr&&!rPr)rPr="<w:rPr><w:b/><w:bCs/></w:rPr>";
+   const shd=hdr?'<w:shd w:val="clear" w:color="auto" w:fill="DCEBE1"/>':"";
+   return '<w:tc><w:tcPr><w:tcW w:w="'+Math.floor(9000/cols)+'" w:type="dxa"/>'+shd+
+    '<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:bidi/><w:jc w:val="center"/></w:pPr>'+
+    '<w:r>'+rPr+'<w:t xml:space="preserve">'+WT.xesc(txt||"")+"</w:t></w:r></w:p></w:tc>"};
+  const borders=["top","left","bottom","right","insideH","insideV"]
+   .map(b=>'<w:'+b+' w:val="single" w:sz="6" w:space="0" w:color="333333"/>').join("");
+  return '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:jc w:val="center"/>'+
+   '<w:bidiVisual/><w:tblBorders>'+borders+"</w:tblBorders></w:tblPr>"+
+   "<w:tblGrid>"+('<w:gridCol w:w="'+Math.floor(9000/cols)+'"/>').repeat(cols)+"</w:tblGrid>"+
+   tbl.rows.map((r,i)=>"<w:tr>"+r.map(c=>cell(c,tbl.header&&i===0)).join("")+"</w:tr>").join("")+
+   "</w:tbl>";
+ },
  /* استبدال نص فقرة (المضمون) مع الحفاظ على تنسيقها، ودعم أسطر متعددة */
- setBody(p,val){
+ setBody(p,val,opt){
+  opt=opt||{};
+  if(opt.bold&&!/<w:b[\s/>]/.test(p))
+   p=p.replace(/<w:rPr>/g,"<w:rPr><w:b/><w:bCs/>");
+  if(opt.align){
+   if(/<w:jc[^>]*>/.test(p))p=p.replace(/<w:jc[^>]*>/,'<w:jc w:val="'+opt.align+'"/>');
+   else if(/<w:pPr>/.test(p))p=p.replace(/<w:pPr>/,'<w:pPr><w:jc w:val="'+opt.align+'"/>');
+   else p=p.replace(/^(<w:p(?:\s[^>]*)?>)/,'$1<w:pPr><w:jc w:val="'+opt.align+'"/></w:pPr>');
+  }
   const lines=String(val||"").split(/\n/).filter((l,i,a)=>l.trim()||i<a.length-1);
-  if(!lines.length)return p;
+  if(!lines.length)return WT.setText(p,"");
   const one=(para,text)=>{
    if(/<w:t[^>]*>/.test(para)){let done=false;
     return para.replace(/<w:t[^>]*>[\s\S]*?<\/w:t>/g,m=>done?"<w:t></w:t>":(done=true,'<w:t xml:space="preserve">'+WT.xesc(text)+"</w:t>"))}
@@ -295,19 +361,24 @@ const WT={
    const t=WT.pText(p).trim();idx++;
    if(isDoc&&!found.to&&/^إلى\s*[:：]/.test(t)){found.to=1;return WT.appendVal(p,f.to)}
    if(isDoc&&!found.subj&&/^م\s*[:：]/.test(t)){found.subj=1;return WT.appendVal(p,f.subj)}
-   if(isDoc&&!found.att&&/^المرافقات/.test(t)){found.att=1;return f.att?WT.appendVal(p," "+f.att):p}
+   if(isDoc&&!found.att&&/^المرافقات/.test(t)){found.att=1;
+    const atts=Array.isArray(f.att)?f.att.filter(a=>String(a).trim()):(f.att?[f.att]:[]);
+    if(!atts.length)return p;
+    const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+    return p+atts.map((a,i)=>WT.setText(p,(f.attNum?ar(i+1)+". ":"- ")+String(a).trim())).join("")}
    if(!found.num&&/العدد\s*[:：]?\s*$/.test(t)){found.num=1;return WT.appendVal(p,f.num)}
    if(!found.date&&/(التاريخ|التأريخ)\s*[:：]?\s*$/.test(t)){found.date=1;return WT.appendVal(p,f.date)}
    return p});
-  if(isDoc&&f.body){
+  if(isDoc&&(f.body||f.table)){
    /* المضمون: أول فقرة فارغة/مسافات بعد «تحية طيبة» */
    let seenGreet=false,done=false;
    const out2=out.replace(/<w:p(?:\s[^>]*)?>[\s\S]*?<\/w:p>|<w:p(?:\s[^>]*)?\/>/g,p=>{
     const t=WT.pText(p).trim();
     if(/تحية طيبة/.test(t)){seenGreet=true;return p}
-    if(seenGreet&&!done&&!t){done=true;bodyDone=true;return WT.setBody(p,f.body)}
+    if(seenGreet&&!done&&!t){done=true;bodyDone=true;
+     return WT.setBody(p,f.body,f)+(f.table?WT.tableXml(f.table,p)+WT.setText(p,""):"")}
     if(seenGreet&&!done&&/مع التقدير/.test(t)){done=true;bodyDone=true;
-     return WT.setBody(p,f.body)+p}
+     return WT.setBody(p,f.body,f)+(f.table?WT.tableXml(f.table,p)+WT.setText(p,""):"")+p}
     return p});
    found.body=bodyDone?1:0;return{xml:out2,found};
   }
@@ -367,34 +438,122 @@ async function analyze(buf){
 }
 function fields(){return{to:$("wt-to").value.trim(),subj:$("wt-subj").value.trim(),
  num:$("wt-num").value.trim(),date:$("wt-date").value.trim(),
- body:$("wt-body").value.trim(),att:$("wt-att").value.trim()}}
-function renderPreview(){
- if(!cur)return;const f=fields();
+ body:$("wt-body").value.trim(),
+ att:[...document.querySelectorAll("#wtAttList input")].map(i=>i.value.trim()).filter(Boolean),
+ attNum:$("wt-attNum").checked,bold:$("wt-bold").checked,align:$("wt-align").value,
+ table:tableData()}}
+/* مرافقات متعددة */
+function attRow(val){const d=document.createElement("div");d.className="att-item";
+ d.innerHTML='<input placeholder="مثال: نسخة من الوثيقة"><button type="button" title="حذف المرفق">✕</button>';
+ d.querySelector("input").value=val||"";
+ d.querySelector("button").onclick=()=>{d.remove();schedulePreview()};
+ d.querySelector("input").addEventListener("input",schedulePreview);
+ $("wtAttList").appendChild(d);return d}
+$("wtAttAdd").onclick=()=>{attRow("").querySelector("input").focus()};
+attRow("");
+/* جدول داخل الكتاب */
+let tblOn=false;
+function tableData(){if(!tblOn)return null;
+ const rows=[...document.querySelectorAll("#wtTableGrid tr")].map(tr=>
+  [...tr.querySelectorAll("input")].map(i=>i.value.trim()));
+ return rows.length?{rows,header:$("wt-tHead").checked}:null}
+function buildGrid(r,c,old){
+ $("wtTableGrid").innerHTML="<table>"+Array.from({length:r},(_,i)=>
+  '<tr class="'+(i===0?"hdr":"")+'">'+Array.from({length:c},(_,j)=>
+   '<td><input value="'+esc(old&&old[i]&&old[i][j]||"")+'" placeholder="'+(i===0?"عنوان":"")+'"></td>').join("")+"</tr>").join("")+"</table>";
+ document.querySelectorAll("#wtTableGrid input").forEach(i=>i.addEventListener("input",schedulePreview));
+}
+$("wtTableAdd").onclick=()=>{const old=tableData();
+ const r=Math.min(30,Math.max(1,+$("wt-tRows").value||3));
+ const c=Math.min(8,Math.max(1,+$("wt-tCols").value||3));
+ tblOn=true;$("wtTableDel").hidden=false;buildGrid(r,c,old&&old.rows);
+ msg("أُدرج الجدول ✓ عبّي خلاياه وسيظهر داخل الكتاب في المعاينة والوورد.");schedulePreview()};
+$("wtTableDel").onclick=()=>{tblOn=false;$("wtTableGrid").innerHTML="";
+ $("wtTableDel").hidden=true;schedulePreview()};
+$("wt-tHead").addEventListener("change",schedulePreview);
+/* خطوط القالب المضمّنة (.odttf): فك التعمية وتحميلها حتى تظهر المعاينة بخط الملف نفسه */
+async function loadEmbeddedFonts(buf){
+ if(!window.JSZip||!window.FontFace)return[];
+ const zip=await JSZip.loadAsync(buf);
+ const ftFile=zip.file("word/fontTable.xml"),relsFile=zip.file("word/_rels/fontTable.xml.rels");
+ if(!ftFile||!relsFile)return[];
+ const ft=await ftFile.async("string"),rels=await relsFile.async("string");
+ const targets={};for(const m of rels.matchAll(/Id="([^"]+)"[^>]*Target="([^"]+)"/g))targets[m[1]]=m[2];
+ const loaded=[];
+ for(const fm of ft.matchAll(/<w:font w:name="([^"]+)">([\s\S]*?)<\/w:font>/g)){
+  const name=fm[1];
+  for(const em of fm[2].matchAll(/<w:embed(Regular|Bold|Italic|BoldItalic)[^>]*r:id="([^"]+)"[^>]*w:fontKey="\{?([0-9A-Fa-f-]+)\}?"/g)){
+   const target=targets[em[2]];if(!target)continue;
+   const f=zip.file("word/"+target.replace(/^\//,""))||zip.file(target);
+   if(!f)continue;
+   try{
+    const data=new Uint8Array(await f.async("arraybuffer"));
+    const key=em[3].replace(/-/g,"");
+    const kb=[];for(let i=0;i<32;i+=2)kb.push(parseInt(key.substr(i,2),16));
+    kb.reverse();
+    for(let i=0;i<32&&i<data.length;i++)data[i]^=kb[i%16];
+    const face=new FontFace(name,data.buffer,{
+     weight:em[1].includes("Bold")?"700":"400",
+     style:em[1].includes("Italic")?"italic":"normal"});
+    await face.load();document.fonts.add(face);loaded.push(name);
+   }catch(e){/* خط لم يُحمّل — تبقى البدائل */}
+  }
+ }
+ return loaded;
+}
+let previewSeq=0,previewTimer=null;
+function schedulePreview(){clearTimeout(previewTimer);
+ previewTimer=setTimeout(()=>renderPreview(),550)}
+async function renderPreview(){
+ if(!cur)return;const seq=++previewSeq;const f=fields();
+ $("wtPreviewWrap").style.display="block";
+ if(window.docx&&window.docx.renderAsync){
+  try{
+   $("wtStatus").textContent="جارٍ عرض ملفك نفسه بعد التعبئة…";
+   const blob=await buildDocx();
+   if(seq!==previewSeq)return;
+   const box=$("wtDocx");box.innerHTML="";
+   await window.docx.renderAsync(blob,box,null,{
+    className:"docx",inWrapper:true,ignoreWidth:false,ignoreHeight:false,
+    breakPages:true,renderHeaders:true,renderFooters:true,useBase64URL:true});
+   if(seq!==previewSeq)return;
+   $("wtPreview").hidden=true;box.hidden=false;
+   $("wtStatus").textContent="✓ هذه معاينة ملفك نفسه: نفس الترويسة والتذييل والخطوط. حدّث الحقول وستتحدث تلقائياً.";
+   fitWt();return;
+  }catch(e){/* سقوط للمعاينة التقريبية */}
+ }
+ $("wtDocx").hidden=true;$("wtPreview").hidden=false;
+ $("wtStatus").textContent="⚠️ تعذّر عرض الملف نفسه (تحقق من الإنترنت) — هذه معاينة تقريبية، أما الوورد المُصدَّر فهو قالبك الأصلي حرفياً.";
  $("wtPreview").innerHTML=
  `<div class="wt-head">${cur.headImg?`<img src="${cur.headImg}" alt="">`:""}
  <div class="wt-school">${esc(cur.school||"")}</div></div>
  <div class="wt-meta"><span>${cur.spots.num?"العدد: "+esc(f.num):""}</span><span>${cur.spots.date?"التاريخ: "+esc(f.date):""}</span></div>
  <p>إلى: ${esc(f.to)}</p><p><b>م: ${esc(f.subj)}</b></p><p>تحية طيبة...</p>
  <div class="wt-body">${esc(f.body)||'<span style="color:#999">اكتب المضمون في الحقل أعلاه…</span>'}</div>
+ ${f.table?`<table style="width:100%;border-collapse:collapse">${f.table.rows.map((r,i)=>"<tr>"+r.map(c=>`<td style="border:1px solid #333;padding:6px;text-align:center;${f.table.header&&i===0?"background:#dcebe1;font-weight:800":""}">${esc(c)}</td>`).join("")+"</tr>").join("")}</table>`:""}
  <p>مع التقدير.</p>
- ${f.att?`<p>المرافقات: ${esc(f.att)}</p>`:""}
+ ${f.att.length?`<p>المرافقات:</p>${f.att.map((a,i)=>`<p>${f.attNum?(i+1)+". ":"- "}${esc(a)}</p>`).join("")}`:""}
  <div class="wt-sig">حيدر كريم موسى<br>مدير الإعدادية</div>
  ${cur.foot?`<div class="wt-foot">${esc(cur.foot)}</div>`:""}`;
- $("wtPreviewWrap").style.display="block";fitWt();
+ fitWt();
 }
-function fitWt(){const p=$("wtPreview"),w=p.offsetWidth;
+function fitWt(){const box=$("wtDocx").hidden?$("wtPreview"):$("wtDocx");
+ const sec=box.querySelector("section.docx")||box;
+ const w=sec.offsetWidth||794;if(!w)return;
  const z=Math.min(1,(document.documentElement.clientWidth-16)/w);
- const s=$("wtScale");s.style.width=w+"px";s.style.height=(p.offsetHeight*z)+"px";
+ const s=$("wtScale");s.style.width=w+"px";s.style.height=(box.offsetHeight*z)+"px";
  s.style.transform=`scale(${z})`}
 addEventListener("resize",()=>{if(cur)fitWt()});
 async function openTpl(t){
  cur={id:t.id,name:t.name,buf:t.buf,...await analyze(t.buf)};
+ cur.loadedFonts=await loadEmbeddedFonts(t.buf).catch(()=>[]);
  $("wtFields").hidden=false;$("wtActions").hidden=false;
  $("wt-numWrap").style.display=cur.spots.num?"":"none";
  $("wt-dateWrap").style.display=cur.spots.date?"":"none";
  if(!$("wt-date").value)$("wt-date").value=today;
  renderPreview();
  msg("فُتح القالب «"+t.name+"» ✓ عبّي الحقول ثم اطبع أو شارك.\n"+
+  (cur.loadedFonts&&cur.loadedFonts.length?"حُمّلت خطوط قالبك المضمّنة ("+[...new Set(cur.loadedFonts)].join("، ")+") فتظهر المعاينة بخط ملفك نفسه.\n":"")+
   (cur.spots.num||cur.spots.date?"":"ملاحظة: لا يوجد موضع عدد/تاريخ نصي في هذا القالب (قد يكون ضمن الترويسة المصورة)."),6000);
 }
 sel.onchange=async()=>{if(!sel.value)return;
@@ -412,8 +571,10 @@ $("wtDel").onclick=async()=>{if(!sel.value)return msg("اختر قالباً م�
  if(!confirm("حذف هذا القالب من جهازك؟"))return;
  await idbDel(sel.value);cur=null;$("wtFields").hidden=true;$("wtActions").hidden=true;
  $("wtPreviewWrap").style.display="none";await refreshList();msg("حُذف القالب.")};
-["wt-to","wt-subj","wt-num","wt-date","wt-body","wt-att"].forEach(id=>
- $(id).addEventListener("input",renderPreview));
+["wt-to","wt-subj","wt-num","wt-date","wt-body"].forEach(id=>
+ $(id).addEventListener("input",schedulePreview));
+["wt-bold","wt-align","wt-attNum"].forEach(id=>
+ $(id).addEventListener("change",schedulePreview));
 async function buildDocx(){
  if(!cur)throw new Error("اختر قالباً أولاً");
  if(!window.JSZip)throw new Error("مكتبة Word لم تُحمّل — تحقق من الإنترنت ثم أعد المحاولة");
@@ -446,22 +607,29 @@ $("wtWord").onclick=async()=>{try{msg("جارٍ تجهيز كتاب الوورد
  }catch(e){msg("تعذّر تجهيز الوورد: "+e.message)}};
 async function wtPdfBlob(){
  if(!window.html2canvas||!window.jspdf)throw new Error("مكتبة PDF لم تُحمّل — تحقق من الإنترنت ثم أعد المحاولة");
- const p=$("wtPreview"),prev=p.style.boxShadow;p.style.boxShadow="none";
- try{const c=await html2canvas(p,{scale:3,useCORS:true,backgroundColor:"#ffffff"});
-  const pdf=new jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
-  pdf.addImage(c.toDataURL("image/jpeg",0.96),"JPEG",0,0,210,297);
-  return pdf.output("blob");
- }finally{p.style.boxShadow=prev}
+ await renderPreview();
+ const sections=[...document.querySelectorAll("#wtDocx section.docx")];
+ const targets=sections.length?sections:[$("wtPreview")];
+ const pdf=new jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
+ for(let i=0;i<targets.length;i++){
+  const el=targets[i],prev=el.style.boxShadow;el.style.boxShadow="none";
+  try{const c=await html2canvas(el,{scale:3,useCORS:true,backgroundColor:"#ffffff"});
+   if(i>0)pdf.addPage();
+   pdf.addImage(c.toDataURL("image/jpeg",0.96),"JPEG",0,0,210,297);
+  }finally{el.style.boxShadow=prev}
+ }
+ return pdf.output("blob");
 }
 $("wtPdf").onclick=async()=>{try{msg("جارٍ تجهيز PDF عالي الدقة…",2000);
  const blob=await wtPdfBlob();
  const how=await shareFile(blob,baseName()+".pdf","application/pdf");
- if(how!=="cancelled")msg("جاهز ✓ PDF من المعاينة بدقة عالية.\nلأعلى مطابقة رسمية شارك الوورد — فهو قالبك الأصلي حرفياً.");
+ if(how!=="cancelled")msg("جاهز ✓ PDF من ملفك نفسه بدقة عالية، بنفس الترويسة والخطوط.");
  }catch(e){msg("تعذّر تجهيز PDF: "+e.message)}};
-$("wtPrint").onclick=()=>{if(!cur)return msg("اختر قالباً أولاً");
- renderPreview();document.body.classList.add("print-wt");
+$("wtPrint").onclick=async()=>{if(!cur)return msg("اختر قالباً أولاً");
+ msg("جارٍ تجهيز الطباعة من ملفك نفسه…",2500);
+ await renderPreview();document.body.classList.add("print-wt");
  setTimeout(()=>{window.print();
-  setTimeout(()=>document.body.classList.remove("print-wt"),400)},80)};
+  setTimeout(()=>document.body.classList.remove("print-wt"),400)},120)};
 refreshList().catch(()=>{});
 })();
 
