@@ -7,24 +7,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <meta name="description" content="محرر مستندات A4 دقيق: كتب رسمية وجداول وختم وتوقيع وطباعة مباشرة من الهاتف.">
 <style>
-:root{--green:#0b5d3b;--gold:#c9a227;--bg:#eef1ee;--card:#fff;--ink:#17211b;--mut:#5c6b61;--line:#d7ded8}
-*{box-sizing:border-box}body{margin:0;font-family:Cairo,Tajawal,"Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+:root{--green:#0b5d3b;--gold:#c9a227;--bg:#eef1ee;--card:#fff;--ink:#090f1a;--mut:#1e293b;--line:#94a3b8}
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,Tajawal,"Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:600;-webkit-font-smoothing:antialiased}
 header{position:sticky;top:0;z-index:30;background:var(--green);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
-header b{font-size:18px}header small{display:block;opacity:.85;font-weight:400}
+header b{font-size:18px;font-weight:800}header small{display:block;opacity:1;color:#f1f5f9;font-weight:600}
 .bar{background:var(--card);border-bottom:1px solid var(--line);padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:sticky;top:57px;z-index:25}
-button,select,input{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:7px 10px;color:var(--ink)}
-button{cursor:pointer}button:active{transform:scale(.98)}button.pr{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
-button.gold{background:var(--gold);border-color:var(--gold);font-weight:700}.sep{width:1px;height:24px;background:var(--line)}
+button,select,input,textarea{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);border-radius:9px;background:#fff;padding:7px 10px;color:var(--ink)}
+button{cursor:pointer}button:active{transform:scale(.98)}button.pr{background:var(--green);color:#fff;border-color:var(--green);font-weight:800}
+button.gold{background:var(--gold);color:#090f1a;border-color:var(--gold);font-weight:800}.sep{width:1px;height:24px;background:var(--line)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:10px;background:#f7f9f7;border-bottom:1px solid var(--line)}
-.fields label{font-size:12px;color:var(--mut);display:grid;gap:3px}.fields input{width:100%}
+.fields label{font-size:13px;font-weight:700;color:var(--ink);display:grid;gap:3px}.fields input{width:100%}
 .wrap{overflow:auto;padding:16px 8px 40px}
 #scale{margin:0 auto;transform-origin:top center}
-#page{position:relative;width:210mm;min-height:297mm;background:#fff;margin:0 auto;padding:18mm 16mm 16mm;box-shadow:0 4px 24px rgba(0,0,0,.18);font-family:"Noto Naskh Arabic",Amiri,serif;font-size:18px;line-height:1.9;outline:none;overflow:hidden}
-#page h1,#page h2{text-align:center;margin:.2em 0}#page table{width:100%;border-collapse:collapse;margin:10px 0}
-#page td,#page th{border:1px solid #333;padding:6px 8px;min-width:40px}#page th{background:#e8f0ea}
+#page{position:relative;width:210mm;min-height:297mm;background:#fff;color:#000;margin:0 auto;padding:18mm 16mm 16mm;box-shadow:0 4px 24px rgba(0,0,0,.18);font-family:"Noto Naskh Arabic",Amiri,serif;font-size:18px;font-weight:600;line-height:1.9;outline:none;overflow:hidden}
+#page h1,#page h2{text-align:center;margin:.2em 0;font-weight:800;color:#000}#page table{width:100%;border-collapse:collapse;margin:10px 0}
+#page td,#page th{border:1.5px solid #111;padding:6px 8px;min-width:40px;color:#000}#page th{background:#e8f0ea;font-weight:800}
 #page img{max-width:100%}.el{position:absolute;cursor:move;touch-action:none;user-select:none}
-.stamp{width:34mm;height:34mm;border:3px double #1356a8;border-radius:50%;color:#1356a8;display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px;line-height:1.5;background:rgba(255,255,255,.25);transform:rotate(-8deg)}
-.sig{width:42mm}.hint{color:var(--mut);font-size:13px;padding:0 12px}
+.stamp{width:34mm;height:34mm;border:3px double #1356a8;border-radius:50%;color:#1356a8;display:grid;place-items:center;text-align:center;font-weight:800;font-size:14px;line-height:1.5;background:rgba(255,255,255,.25);transform:rotate(-8deg)}
+.sig{width:42mm}.hint{color:var(--ink);font-size:13px;font-weight:700;padding:0 12px}
 #msg{position:fixed;bottom:14px;right:14px;left:14px;z-index:50;background:#17211b;color:#fff;border-radius:12px;padding:12px 14px;display:none;white-space:pre-line;line-height:1.8}
 dialog{border:0;border-radius:16px;padding:16px;width:min(94vw,520px)}dialog::backdrop{background:rgba(0,0,0,.45)}
 #sigPad{width:100%;height:220px;border:1px dashed #999;border-radius:12px;touch-action:none;background:#fff}
@@ -261,7 +261,7 @@ $("printBtn").onclick=()=>{const i=check();if(i.length&&!confirm("تنبيه ق�
 async function shot(){if(!window.html2canvas)throw new Error("مكتبة التصدير لم تُحمّل — تحقق من الإنترنت ثم أعد المحاولة");
  applyCal();const prev=page.style.boxShadow;page.style.boxShadow="none";
  try{return await html2canvas(page,{scale:3,useCORS:true,backgroundColor:"#ffffff"})}finally{page.style.boxShadow=prev;page.style.transform=""}}
-const dl=(href,name)=>{const a=document.createElement("a");a.href=href;a.download=name;a.click()};
+const dl=async(href,name)=>{try{if(window.parent&&window.parent!==window&&window.parent.NBFILE&&window.parent.NBFILE.native()){const b=await(await fetch(href)).blob();await window.parent.NBFILE.share(b,name);return}}catch(z){}const a=document.createElement("a");a.href=href;a.download=name;a.click()};
 $("pngBtn").onclick=async()=>{try{const c=await shot();dl(c.toDataURL("image/png"),"مستند.png");msg("حُفظت الصورة عالية الدقة ✓")}catch(e){msg(e.message)}};
 $("pdfBtn").onclick=async()=>{try{if(!window.jspdf)throw new Error("مكتبة PDF لم تُحمّل — تحقق من الإنترنت");
  const c=await shot(),pdf=new jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
@@ -591,6 +591,7 @@ async function buildDocx(){
   compression:"DEFLATE"});
 }
 async function shareFile(blob,name,type){
+ try{if(window.parent&&window.parent!==window&&window.parent.NBFILE&&window.parent.NBFILE.native()){await window.parent.NBFILE.share(blob,name);return "shared"}}catch(z){}
  const file=new File([blob],name,{type});
  if(navigator.canShare&&navigator.canShare({files:[file]})){
   try{await navigator.share({files:[file],title:name});return "shared"}
