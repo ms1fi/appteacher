@@ -1,10 +1,10 @@
 {
- "code": 548,
- "v": "27.21",
+ "code": 549,
+ "v": "27.22",
  "html": "https://raw.githubusercontent.com/ms1fi/appteacher/main/app.html",
- "len": 6086127,
+ "len": 6092207,
  "shell": 502,
- "apk": "https://github.com/ms1fi/appteacher/raw/main/digital-teacher-v27.21.apk",
- "notes": "• نظام التفعيل التلقائي الفوري عبر التحويل على ماستر كارد الرافدين (SuperQi) بالسعر الموحّد (١٠٬٠٠٠ د.ع للسنة الأولى و٥٬٠٠٠ د.ع للتجديد السنوي)\n• تطوير لوحة المؤسس مع متابعة الحوالات الواردة وخيار كود السنة الكاملة (٣٦٥ يوماً) بضغطة واحدة",
+ "apk": "https://github.com/ms1fi/appteacher/raw/main/digital-teacher-v27.22.apk",
+ "notes": "• إعادة تصميم وتنظيم واجهة الاشتراك وشاشة التحويل التلقائي (SuperQi) بنمط One UI نظيف ومتكامل في الوضعين النهاري والليلي\n• توازن شبكة المفضلة في الشاشة الرئيسية (٦ أدوات متناسقة في صفّين)",
  "reinstall": false
 }
